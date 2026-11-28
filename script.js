@@ -38,13 +38,13 @@
       '<div style="display:flex;gap:14px;margin-top:8px;">' +
       (c.cv ? '<a href="' + esc(c.cv) + '" target="_blank" rel="noopener" style="color:#2f5d58;font-size:13.5px;font-weight:600;text-decoration:none;">View CV</a>' : '') +
       (OWNERS[id] ? '<a href="faculty-details.html?id=' + esc(id) + '#materials" style="color:#2f5d58;font-size:13.5px;font-weight:600;text-decoration:none;">Study materials &#8250;</a>' : '') +
-      '<a href="faculty-details.html?id=' + esc(id) + '" style="color:#b8862e;font-size:13.5px;font-weight:600;text-decoration:none;">Details &#8250;</a>' +
+      (c.noDetails ? '' : '<a href="faculty-details.html?id=' + esc(id) + '" style="color:#b8862e;font-size:13.5px;font-weight:600;text-decoration:none;">Details &#8250;</a>') +
       '</div></div>';
   }
 
   var FD = window.FACULTY_DATA;
   if (FD) {
-    ['faculty:facultyGrid', 'support:supportGrid'].forEach(function (pair) {
+    ['faculty:facultyGrid', 'support:supportGrid', 'hss:hssGrid'].forEach(function (pair) {
       var parts = pair.split(':'), box = $(parts[1]);
       if (!box) return;
       box.innerHTML = FD.ORDER[parts[0]].map(function (id) { return cardHtml(id, FD.FACULTY[id]); }).join('');

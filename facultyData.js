@@ -242,10 +242,24 @@ const FACULTY = {
   "kamal-lochan": {
     card: {"objectPosition": "center 15%", "zoom": "1.3"},
     name: "Shri Kamal Lochan Nayak", initials: "KL", role: "Support Staff", spec: "", phone: "9439839668", emails: [], links: [], cv: null, avatarSrc: "assets/kamal-lochan.jpg"
+  },
+  "ashutosh-lenka": {
+    card: {"role": "Post Graduate Teacher (PGT) \u2013 Physics"}, noDetails: true,
+    name: "Ashutosh Lenka", initials: "AL", role: "Post Graduate Teacher (PGT) \u2013 Physics, Vikram Dev Higher Secondary School",
+    spec: "", phone: "", emails: [], links: [], cv: null, avatarSrc: "assets/ashutosh-lenka.jpg", sections: {}
+  },
+  "subham-prasad-biswas": {
+    card: {"role": "Post Graduate Teacher (PGT) \u2013 Physics (Guest Faculty)"}, noDetails: true,
+    name: "Subham Prasad Biswas", initials: "SB", role: "Post Graduate Teacher (PGT) \u2013 Physics (Guest Faculty), Vikram Dev Higher Secondary School",
+    spec: "", phone: "9556530672", emails: ["subhamprbiswas@gmail.com"], links: [], cv: null, avatarSrc: "assets/subham-prasad-biswas.jpg", sections: {}
+  },
+  "dushmant-naik": {
+    card: {"role": "Post Graduate Teacher (PGT) \u2013 Physics"}, noDetails: true,
+    name: "Dushmant Naik", initials: "DN", role: "Post Graduate Teacher (PGT) \u2013 Physics, Vikram Dev Higher Secondary School",
+    spec: "", phone: "", emails: [], links: [], cv: null, avatarSrc: "assets/dushmant-naik.jpg", sections: {}
   }
 };
 
-// Order of the cards on the home page (ids from FACULTY above).
 const ORDER = {
   "faculty": [
     "gyana-ranjan-mohanty",
@@ -262,6 +276,11 @@ const ORDER = {
     "paresh-samal",
     "kamal-lochan",
     "dhabaleswar"
+  ],
+  "hss": [
+    "ashutosh-lenka",
+    "subham-prasad-biswas",
+    "dushmant-naik"
   ]
 };
 
