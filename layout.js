@@ -1,6 +1,7 @@
 /* Shared menu, alerts bar and footer for every page. To change the menu or footer, edit it here - once. */
 (function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var GC = window.GOATCOUNTER_CODE || '';   /* GoatCounter site code from data.js; must be read before the footer is built */
 
   var NAV = [
     ['index.html', 'Home'],
@@ -85,7 +86,6 @@
     (window.SITE_UPDATED ? '<span style="width:100%;font-size:12px;color:#7f8aa6;">Site updated: ' + esc(window.SITE_UPDATED) + '</span>' : '') + '</div></div></footer>';
 
   /* visitor counter (GoatCounter): switched on by GOATCOUNTER_CODE in data.js; nothing happens while it is empty */
-  var GC = window.GOATCOUNTER_CODE || '';
   if (GC) {
     var gs = document.createElement('script');
     gs.async = true;
