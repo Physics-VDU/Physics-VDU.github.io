@@ -219,7 +219,7 @@ const FACULTY = {
     phone: "9438763890", emails: [],
     links: [
       { label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=85MmpgkAAAAJ&hl=en" },
-      { label: "Personal website", url: "https://bikashbiophy.github.io/Webpage/" }
+      { label: "Personal website", url: "https://bikashbiophy.github.io/" }
     ], cv: "cv/bikash-chandra-swain.pdf", avatarSrc: "assets/bikash-chandra-swain.jpg",
     sections: { research: "Single-Molecule Biophysics." }
   },
