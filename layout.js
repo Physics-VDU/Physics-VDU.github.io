@@ -95,10 +95,18 @@
   }
   function showVisitors() {
     var el = document.getElementById('visitorCount');
-    if (!el || !GC || !window.fetch) return;
-    fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json').then(function (r) { return r.json(); }).then(function (j) {
-      var n = j.count_unique || j.count; if (n) el.textContent = 'Visitors: ' + n;
-    }).catch(function () {});
+    if (!el || !GC) return;
+    el.textContent = 'Visitors: \u2026';
+    if (!window.fetch) { el.textContent = 'Visitors: not available in this browser'; return; }
+    fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json').then(function (r) {
+      if (!r.ok) throw new Error('error ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var n = j.count_unique || j.count;
+      el.textContent = 'Visitors: ' + (n || '0');
+    }).catch(function (e) {
+      el.textContent = 'Visitors: unavailable (' + ((e && e.message && /^error/.test(e.message)) ? e.message : 'blocked or offline') + ')';
+    });
   }
 
   /* the header goes in at once (this script sits right under the placeholder), so it is there before the rest of the page loads */
