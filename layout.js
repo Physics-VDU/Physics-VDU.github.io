@@ -80,13 +80,30 @@
     '<li><a href="alumni-contact.html#alumni" style="color:#c7cede;text-decoration:none;">Alumni</a></li>' +
     '<li><a href="alumni-contact.html#contact" style="color:#c7cede;text-decoration:none;">Contact</a></li></ul></div></div>' +
     '<div style="border-top:1px solid #33405e;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13.5px;color:#98a3bd;">' +
-    '<span>© ' + new Date().getFullYear() + ' Department of Physics, Vikram Dev University.</span>' +
+    '<span>© ' + new Date().getFullYear() + ' Department of Physics, Vikram Dev University.' + (GC ? ' <span id="visitorCount" style="margin-left:14px;color:#c7cede;"></span>' : '') + '</span>' +
     '<span>तमसो मा ज्योतिर्गमय — From darkness, lead me to light.</span>' +
     (window.SITE_UPDATED ? '<span style="width:100%;font-size:12px;color:#7f8aa6;">Site updated: ' + esc(window.SITE_UPDATED) + '</span>' : '') + '</div></div></footer>';
+
+  /* visitor counter (GoatCounter): switched on by GOATCOUNTER_CODE in data.js; nothing happens while it is empty */
+  var GC = window.GOATCOUNTER_CODE || '';
+  if (GC) {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.setAttribute('data-goatcounter', 'https://' + GC + '.goatcounter.com/count');
+    gs.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(gs);
+  }
+  function showVisitors() {
+    var el = document.getElementById('visitorCount');
+    if (!el || !GC || !window.fetch) return;
+    fetch('https://' + GC + '.goatcounter.com/counter/TOTAL.json').then(function (r) { return r.json(); }).then(function (j) {
+      var n = j.count_unique || j.count; if (n) el.textContent = 'Visitors: ' + n;
+    }).catch(function () {});
+  }
 
   /* the header goes in at once (this script sits right under the placeholder), so it is there before the rest of the page loads */
   var h = document.getElementById('site-header');
   if (h) h.outerHTML = header + ticker;
-  function putFooter() { var f = document.getElementById('site-footer'); if (f) f.outerHTML = footer; }
+  function putFooter() { var f = document.getElementById('site-footer'); if (f) f.outerHTML = footer; showVisitors(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putFooter); else putFooter();
 })();
