@@ -121,4 +121,10 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "30 Nov 2026 · v3";
+window.SITE_UPDATED = "30 Nov 2026 · v5";
+
+// VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
+// 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
+// 2) In its Settings tick "Allow adding visitor counts on your website".
+// 3) Paste the code between the quotes. "Visitors: N" then appears at the bottom of every page. While empty, nothing is counted or shown.
+window.GOATCOUNTER_CODE = "departmentofphysics";
