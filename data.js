@@ -38,8 +38,10 @@ window.RESOURCES = [
 ];
 
 // ALERTS - the scrolling bar at the top of every page. One line per alert; delete a line when its deadline is over.
+//   until: (optional) last date to show the alert, as "YYYY-MM-DD"; it disappears by itself after that day
 //   label: the underlined link text   text: the rest of the sentence   url: where it goes   external: true = opens in a new tab
 window.ALERTS = [
+  {"label": "Friday Seminar Series", "text": " — Dr. Suchismita Sahoo, 4 Dec, 10:30 AM, Seminar Hall", "url": "index.html#upcoming", "until": "2026-12-04"},
   {"label": "Student resources", "text": " — question papers, notes & slides", "url": "resources.html"},
   {"label": "Friday Seminar", "text": " — want to give a talk? Register with the short form", "url": "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9dqxHqxUWZY0ythMUBwM/viewform", "external": true},
   {"label":"Student Clubs","text":" — register to join a department club","url":"student-life.html#clubs"}
@@ -100,12 +102,19 @@ window.SOCIAL = {
   "youtube": "https://www.youtube.com/@PhysicsVDU"
 };
 
+// UPCOMING EVENTS - shown on the Home page under "Upcoming event". An event disappears by itself the day after its date.
+//   date: "YYYY-MM-DD" (last day to show)   image: the flyer in assets/   Leave the list empty ([]) to hide the section.
+window.EVENTS = [
+  {"title": "Friday Seminar Series", "talk": "A Journey into the World of Particles", "speaker": "Dr. Suchismita Sahoo", "affiliation": "Assistant Professor, Department of Physics, Central University of Karnataka", "date": "2026-12-04", "when": "Friday, 4 December 2026 · 10:30 AM", "venue": "Seminar Hall, Department of Physics", "image": "assets/friday-seminar-4dec2026.jpg", "alt": "Flyer: Friday Seminar Series, A Journey into the World of Particles by Dr. Suchismita Sahoo, 4 December 2026, 10:30 AM, Seminar Hall"}
+];
+
 // GALLERY SLIDES - img = file in assets/, caption shown under the photo.
 window.SLIDES = [
   {"img": "assets/faculty-group-1.jpg", "caption": "Department Faculty"},
   {"img": "assets/ug-1st-year-batch.jpg", "caption": "UG 1st Year Batch"},
   {"img": "assets/pg-1st-year-students.jpg", "caption": "PG 1st Year Students"},
   {"img": "assets/ug-5th-minor-students.jpg", "caption": "UG 5th Minor Students"},
+  {"img": "assets/ug-5th-semester-students.jpg", "caption": "UG 5th Semester Students"},
   {"img": "assets/faculty-group-2.jpg", "caption": "Department Faculty"},
   {"img": "assets/electronics-lab.jpg", "caption": "Electronics Lab"},
   {"img": "assets/seminar-presenter.jpg", "caption": "Departmental Seminar — 18 Sep 2026"},
@@ -121,7 +130,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "30 Nov 2026 · v9";
+window.SITE_UPDATED = "1 Dec 2026 · v11";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

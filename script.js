@@ -192,6 +192,28 @@
     }).join('');
   }
 
+  /* ---------- home page: upcoming events (disappear after their date) ---------- */
+  if ($('upcoming') && $('upcomingBody')) {
+    var td = new Date(), pz = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = td.getFullYear() + '-' + pz(td.getMonth() + 1) + '-' + pz(td.getDate());
+    var EV = (window.EVENTS || []).filter(function (e) { return !e.date || e.date >= today; })
+      .sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
+    if (EV.length) {
+      $('upcomingBody').innerHTML = EV.map(function (e) {
+        return '<div style="margin-bottom:28px;">' +
+          '<div style="color:#b8862e;font-weight:600;font-size:14px;margin-bottom:6px;">Upcoming event</div>' +
+          '<h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px;">' + esc(e.title) + '</h2>' +
+          '<p style="font-size:17px;margin:0 0 4px;"><strong>' + esc(e.talk || '') + '</strong>' + (e.speaker ? ' &mdash; ' + esc(e.speaker) : '') + '</p>' +
+          (e.affiliation ? '<p style="color:#5b6472;font-size:15px;margin:0 0 4px;">' + esc(e.affiliation) + '</p>' : '') +
+          '<p style="color:#5b6472;font-size:15px;margin:0 0 18px;">' + esc([e.when, e.venue].filter(Boolean).join(' \u00b7 ')) + '</p>' +
+          (e.image ? '<a href="' + esc(e.image) + '" target="_blank" rel="noopener" style="display:block;max-width:900px;border:1px solid #ddd6c4;background:#fbf9f3;"><img src="' + esc(e.image) + '" alt="' + esc(e.alt || e.title) + '" style="display:block;width:100%;height:auto;"></a>' +
+            '<p style="color:#7a8290;font-size:12.5px;margin:6px 0 0;">Tap the flyer to see it full size.</p>' : '') +
+          '</div>';
+      }).join('');
+      $('upcoming').hidden = false;
+    }
+  }
+
   /* ---------- home page: latest achievement + seminar strip ---------- */
   if ($('homeHighlight') && AC.length) {
     var g0 = AC[0], r0 = g0.rows[0] || [], im0 = (g0.images || [])[0];

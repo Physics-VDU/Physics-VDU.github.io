@@ -32,7 +32,9 @@
     '<nav class="site-nav" style="display:flex;gap:20px;flex-wrap:wrap;row-gap:6px;">' + nav + '</nav></div></header>';
 
   /* alerts bar: the list is ALERTS in data.js; shown twice in each half so the loop is seamless on wide screens */
-  var AL = window.ALERTS || [];
+  var _d = new Date(), _p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var TODAY = _d.getFullYear() + '-' + _p(_d.getMonth() + 1) + '-' + _p(_d.getDate());
+  var AL = (window.ALERTS || []).filter(function (a) { return !a.until || a.until >= TODAY; });   /* "until" = last day to show */
   var ticker = '';
   if (AL.length) {
     var one = AL.map(function (a) {
