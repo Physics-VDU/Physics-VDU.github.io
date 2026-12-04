@@ -108,6 +108,41 @@ window.EVENTS = [
   {"title": "Friday Seminar Series", "talk": "A Journey into the World of Particles", "speaker": "Dr. Suchismita Sahoo", "affiliation": "Assistant Professor, Department of Physics, Central University of Karnataka", "date": "2026-12-04", "when": "Friday, 4 December 2026 · 10:30 AM", "venue": "Seminar Hall, Department of Physics", "image": "assets/friday-seminar-4dec2026.jpg", "alt": "Flyer: Friday Seminar Series, A Journey into the World of Particles by Dr. Suchismita Sahoo, 4 December 2026, 10:30 AM, Seminar Hall"}
 ];
 
+// MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
+//   guide = the faculty member's id from facultyData.js. To add another batch or course, copy the whole { ... } group below.
+window.PROJECTS = [
+  {
+    "title": "P-405: Project & Seminar",
+    "batch": "M.Sc. 2025 batch",
+    "students": [
+      {"roll": "PHYS25-001", "name": "Simran Satapathy", "guide": "paramananda-padhi"},
+      {"roll": "PHYS25-002", "name": "Sravani Vanapalli", "guide": "aishwarya-madhuri"},
+      {"roll": "PHYS25-003", "name": "Jagabandhu Nayak", "guide": "santilata-sahoo"},
+      {"roll": "PHYS25-004", "name": "Banaja Putia", "guide": "preeti-das"},
+      {"roll": "PHYS25-005", "name": "Abinash Paikaray", "guide": "lipsa-rani-karna"},
+      {"roll": "PHYS25-006", "name": "Huika Mandakini", "guide": "gopal-hansdah"},
+      {"roll": "PHYS25-007", "name": "Jagabandhu Jani", "guide": "alok-ranjan-sahoo"},
+      {"roll": "PHYS25-008", "name": "Babun Sisa", "guide": "bikash-chandra-swain"},
+      {"roll": "PHYS25-009", "name": "Ipsita Pujari", "guide": "paramananda-padhi"},
+      {"roll": "PHYS25-010", "name": "Md Toufik Khan", "guide": "aishwarya-madhuri"},
+      {"roll": "PHYS25-011", "name": "Premlata Harijan", "guide": "santilata-sahoo"},
+      {"roll": "PHYS25-012", "name": "Banshidhar Pujari", "guide": "preeti-das"},
+      {"roll": "PHYS25-013", "name": "Sagarika Rath", "guide": "lipsa-rani-karna"},
+      {"roll": "PHYS25-014", "name": "Sthiti Pragnya Satapathy", "guide": "gopal-hansdah"},
+      {"roll": "PHYS25-015", "name": "Ankita Pattanaik", "guide": "alok-ranjan-sahoo"},
+      {"roll": "PHYS25-016", "name": "Jitendra Naik", "guide": "bikash-chandra-swain"},
+      {"roll": "PHYS25-017", "name": "Jangyaseni Naik", "guide": "paramananda-padhi"},
+      {"roll": "PHYS25-019", "name": "Nabin Siuniya", "guide": "aishwarya-madhuri"},
+      {"roll": "PHYS25-020", "name": "Mamlesh Panigrahi", "guide": "santilata-sahoo"},
+      {"roll": "PHYS25-021", "name": "Sashikanta Jena", "guide": "preeti-das"},
+      {"roll": "PHYS25-022", "name": "Om Prakash Panda", "guide": "lipsa-rani-karna"},
+      {"roll": "PHYS25-023", "name": "Sania Bhatra", "guide": "gopal-hansdah"},
+      {"roll": "PHYS25-025", "name": "Akankshya Bhatta", "guide": "alok-ranjan-sahoo"},
+      {"roll": "PHYS25-026", "name": "Jyotirmayee Muduli", "guide": "bikash-chandra-swain"}
+    ]
+  }
+];
+
 // GALLERY SLIDES - img = file in assets/, caption shown under the photo.
 window.SLIDES = [
   {"img": "assets/faculty-group-1.jpg", "caption": "Department Faculty"},
@@ -130,7 +165,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "1 Dec 2026 · v11";
+window.SITE_UPDATED = "2 Dec 2026 · v13";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

@@ -22,7 +22,7 @@
   var head = '<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;background:#fbf9f3;border:1px solid #ddd6c4;border-top:3px solid #b8862e;padding:24px;margin-bottom:32px;">' +
     '<div style="width:96px;height:96px;border-radius:50%;flex:0 0 auto;background:#d9ab5c;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:600;overflow:hidden;">' + avatar + '</div>' +
     '<div><h1 style="font-size:26px;margin-bottom:4px;">' + esc(p.name) + '</h1>' +
-    '<div style="color:#b8862e;font-weight:600;font-size:15px;margin-bottom:6px;">' + esc(p.role) + '</div>' +
+    '<div style="color:#8a6016;font-weight:600;font-size:15px;margin-bottom:6px;">' + esc(p.role) + '</div>' +
     (p.spec ? '<p style="color:#5b6472;font-size:14.5px;margin:0 0 4px;">' + esc(p.spec) + '</p>' : '') +
     phone + '<div style="display:flex;flex-direction:column;gap:6px;">' + emails + links + '</div></div></div>';
 
@@ -36,8 +36,23 @@
     var m = V.groupsHtml(mine);
     if (m.live) secs.materials = m.html;
   }
+  /* Master's project students guided by this person (PROJECTS in data.js) */
+  var projHtml = (window.PROJECTS || []).map(function (g) {
+    var st = (g.students || []).filter(function (s) { return s.guide === id; });
+    if (!st.length) return '';
+    return '<p style="margin:0 0 10px;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
+      '<table style="border-collapse:collapse;width:100%;font-size:15px;max-width:560px;"><thead><tr>' +
+      '<th style="text-align:left;padding:6px 10px 6px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;">Student</th>' +
+      '<th style="text-align:left;padding:6px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;">Roll no.</th></tr></thead><tbody>' +
+      st.map(function (s) { return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(s.name) + '</strong></td><td style="padding:8px 0;color:#5b6472;">' + esc(s.roll) + '</td></tr>'; }).join('') +
+      '</tbody></table>';
+  }).join('');
+  if (projHtml) secs.mscProjects = projHtml;   /* own key: 'projects' already holds the teacher's research projects */
   var ORDER = FD.SECTION_ORDER.slice();
   var ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
+  var ri = -1; ORDER.forEach(function (s, i) { if (s[0] === 'research') ri = i; });
+  ORDER.splice(ri + 1, 0, ['mscProjects', 'Master\u2019s Project Students']);   /* right after Area of Research, like a research group */
+  ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
   ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', (p.sections && p.sections.teaching) ? 'Teaching Materials' : 'Teaching']);
   if (location.hash === '#materials') open.materials = true;
   function sections() {
@@ -45,7 +60,7 @@
       var k = s[0], on = !!open[k];
       return '<div style="border-bottom:1px solid #ddd6c4;">' +
         '<button data-k="' + k + '" aria-expanded="' + on + '" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:16px 4px;display:flex;justify-content:space-between;align-items:center;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;color:#1c2430;">' +
-        '<span>' + esc(s[1]) + '</span><span style="color:#b8862e;font-size:14px;transform:rotate(' + (on ? 180 : 0) + 'deg);transition:transform .2s ease;">\u25bc</span></button>' +
+        '<span>' + esc(s[1]) + '</span><span style="color:#8a6016;font-size:14px;transform:rotate(' + (on ? 180 : 0) + 'deg);transition:transform .2s ease;">\u25bc</span></button>' +
         '<div class="acc-body" style="max-height:' + (on ? '9000px' : '0') + ';padding:0 4px;font-size:15px;"><div style="padding-bottom:18px;">' + secs[k] + '</div></div></div>';
     }).join('');
   }
