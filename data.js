@@ -41,7 +41,6 @@ window.RESOURCES = [
 //   until: (optional) last date to show the alert, as "YYYY-MM-DD"; it disappears by itself after that day
 //   label: the underlined link text   text: the rest of the sentence   url: where it goes   external: true = opens in a new tab
 window.ALERTS = [
-  {"label": "Friday Seminar Series", "text": " — Dr. Suchismita Sahoo, 4 Dec, 10:30 AM, Seminar Hall", "url": "index.html#upcoming", "until": "2026-12-04"},
   {"label": "Student resources", "text": " — question papers, notes & slides", "url": "resources.html"},
   {"label": "Friday Seminar", "text": " — want to give a talk? Register with the short form", "url": "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9dqxHqxUWZY0ythMUBwM/viewform", "external": true},
   {"label":"Student Clubs","text":" — register to join a department club","url":"student-life.html#clubs"}
@@ -54,7 +53,7 @@ window.NOTICES = [
   {"group": "exam", "tag": "JEST", "title": "JEST 2027", "text": "Registration expected to open Feb 2027; exam tentatively in Apr 2027. Watch the official site for exact dates.", "url": "https://www.jest.org.in/", "linkText": "Official JEST site"},
   {"group": "exam", "tag": "CSIR-NET", "title": "CSIR-NET December 2026", "text": "Applications closed on 9 Nov; correction window 10–12 Nov 2026 (till 11:50 PM). Exam: 19, 22 & 27 Dec 2026.", "url": "https://csirnet.nta.ac.in/", "linkText": "Official CSIR-NET site"},
   {"group": "exam", "tag": "NGPE", "title": "NGPE 2027", "text": "National Graduate Physics Examination by IAPT. Poster, brochure and enrolment forms for 2027 are on the IAPT site — check it for dates.", "url": "https://www.indapt.org/national-graduate-physics-examination-ngpe", "linkText": "Official NGPE page"},
-  {"group": "opportunity", "tag": "IISc", "title": "Second Annual Online Winter School — Matter, Life & Cosmos", "text": "For senior UG/master's students. 14–18 Dec 2026. Regular registration open till 1 Dec 2026 (early-bird offer ended 10 Nov).", "url": "https://physics.iisc.ac.in/events-all/schools/winter-school/", "linkText": "Winter school page"}
+  {"group": "opportunity", "tag": "IISc", "title": "Second Annual Online Winter School — Matter, Life & Cosmos", "text": "For senior UG/master's students. 14–18 Dec 2026. Registration has closed (it ended on 1 Dec 2026). Held online.", "url": "https://physics.iisc.ac.in/events-all/schools/winter-school/", "linkText": "Winter school page"}
 ];
 
 // STUDENT CLUBS (Student Life page). One line per club: group = the heading it appears under, name, text = one short line. Add or delete lines freely.
@@ -104,9 +103,7 @@ window.SOCIAL = {
 
 // UPCOMING EVENTS - shown on the Home page under "Upcoming event". An event disappears by itself the day after its date.
 //   date: "YYYY-MM-DD" (last day to show)   image: the flyer in assets/   Leave the list empty ([]) to hide the section.
-window.EVENTS = [
-  {"title": "Friday Seminar Series", "talk": "A Journey into the World of Particles", "speaker": "Dr. Suchismita Sahoo", "affiliation": "Assistant Professor, Department of Physics, Central University of Karnataka", "date": "2026-12-04", "when": "Friday, 4 December 2026 · 10:30 AM", "venue": "Seminar Hall, Department of Physics", "image": "assets/friday-seminar-4dec2026.jpg", "alt": "Flyer: Friday Seminar Series, A Journey into the World of Particles by Dr. Suchismita Sahoo, 4 December 2026, 10:30 AM, Seminar Hall"}
-];
+window.EVENTS = [];
 
 // MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
 //   guide = the faculty member's id from facultyData.js. To add another batch or course, copy the whole { ... } group below.
@@ -165,7 +162,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "2 Dec 2026 · v13";
+window.SITE_UPDATED = "5 Dec 2026 · v14";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
