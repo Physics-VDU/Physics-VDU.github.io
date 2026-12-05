@@ -27,9 +27,9 @@
     '<div class="hdr-inner" style="max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">' +
     '<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">' +
     '<span style="width:44px;height:44px;border-radius:50%;border:1.5px solid #d9ab5c;background:#fbf9f3;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><img src="assets/logo.jpg" alt="Vikram Dev University logo" style="width:100%;height:100%;object-fit:cover;"></span>' +
-    '<span style="line-height:1.25;"><span style="display:block;font-size:12.5px;letter-spacing:0.02em;color:#b8c0d4;">Vikram Dev University, Jayapur</span>' +
+    '<span style="line-height:1.25;"><span style="display:block;font-size:14px;letter-spacing:0.02em;color:#b8c0d4;">Vikram Dev University, Jayapur</span>' +
     '<span style="display:block;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;">Department of Physics</span></span></a>' +
-    '<nav class="site-nav" style="display:flex;gap:20px;flex-wrap:wrap;row-gap:6px;">' + nav + '</nav></div></header>';
+    '<nav class="site-nav" aria-label="Main" style="display:flex;gap:20px;flex-wrap:wrap;row-gap:6px;">' + nav + '</nav></div></header>';
 
   /* alerts bar: the list is ALERTS in data.js; shown twice in each half so the loop is seamless on wide screens */
   var _d = new Date(), _p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -37,15 +37,19 @@
   var AL = (window.ALERTS || []).filter(function (a) { return !a.until || a.until >= TODAY; });   /* "until" = last day to show */
   var ticker = '';
   if (AL.length) {
-    var one = AL.map(function (a) {
-      return '<span style="margin-right:60px;font-size:14.5px;"><a href="' + esc(a.url) + '"' + (a.external ? ' target="_blank" rel="noopener"' : '') + ' style="color:#fff;text-decoration:underline;text-underline-offset:3px;">' + esc(a.label) + '</a>' + esc(a.text || '') + '</span>';
-    }).join('');
-    var half = one + one;
+    var mk = function (tab) {
+      return AL.map(function (a) {
+        return '<span style="margin-right:60px;font-size:14.5px;"><a href="' + esc(a.url) + '"' + (a.external ? ' target="_blank" rel="noopener"' : '') + (tab ? ' tabindex="-1"' : '') + ' style="color:#fff;text-decoration:underline;text-underline-offset:3px;">' + esc(a.label) + '</a>' + esc(a.text || '') + '</span>';
+      }).join('');
+    };
+    var dup = '<span class="ticker-dup" aria-hidden="true">' + mk(true) + mk(true) + mk(true) + '</span>';
     ticker =
-      '<div style="background:#2f5d58;color:#eaf3f1;overflow:hidden;position:relative;border-bottom:1px solid #33405e;">' +
+      '<div class="ticker-wrap" role="region" aria-label="Alerts" style="background:#2f5d58;color:#eaf3f1;overflow:hidden;position:relative;border-bottom:1px solid #33405e;">' +
       '<div class="ticker-inner" style="max-width:1140px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:14px;">' +
-      '<span style="flex-shrink:0;font-weight:700;font-size:12.5px;letter-spacing:0.02em;background:#b8862e;color:#1c1404;padding:3px 10px;border-radius:2px;">Alerts</span>' +
-      '<div style="overflow:hidden;flex:1;min-width:0;white-space:nowrap;"><div style="display:inline-block;animation:marquee 60s linear infinite;">' + half + half + '</div></div></div></div>';
+      '<span style="flex-shrink:0;font-weight:700;font-size:14px;letter-spacing:0.02em;background:#b8862e;color:#1c1404;padding:3px 10px;border-radius:2px;">Alerts</span>' +
+      '<div class="ticker-viewport" style="overflow:hidden;flex:1;min-width:0;white-space:nowrap;"><div class="ticker-track" style="display:inline-block;animation:marquee 60s linear infinite;">' + mk(false) + dup + '</div></div>' +
+      '<button type="button" id="tickerPause" aria-pressed="false" style="flex-shrink:0;font:inherit;font-size:14px;font-weight:600;color:#eaf3f1;background:transparent;border:1.5px solid #9bbcb7;border-radius:3px;padding:2px 12px;cursor:pointer;">Pause</button>' +
+      '</div></div>';
   }
 
   /* social icons: shown only for the links filled in under SOCIAL in data.js */
@@ -61,7 +65,7 @@
     return '<a href="' + esc(SOC[k]) + '" target="_blank" rel="noopener" aria-label="Department of Physics on ' + SOCIAL_ICONS[k][0] + '" title="' + SOCIAL_ICONS[k][0] + '" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #4a5878;color:#eef1f6;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">' +
       '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SOCIAL_ICONS[k][1] + '</svg></a>';
   }).join('');
-  var socialBlock = social ? '<div style="margin-top:18px;"><div style="font-size:13px;font-weight:600;color:#98a3bd;margin-bottom:8px;">Follow the department</div><div style="display:flex;gap:10px;flex-wrap:wrap;">' + social + '</div></div>' : '';
+  var socialBlock = social ? '<div style="margin-top:18px;"><div style="font-size:14px;font-weight:600;color:#98a3bd;margin-bottom:8px;">Follow the department</div><div style="display:flex;gap:10px;flex-wrap:wrap;">' + social + '</div></div>' : '';
 
   var footer =
     '<footer style="background:#141d33;color:#c7cede;margin-top:0;"><div style="max-width:1140px;margin:0 auto;padding:44px 24px 24px;">' +
@@ -82,10 +86,10 @@
     '<li><a href="gallery.html" style="color:#c7cede;text-decoration:none;">Gallery</a></li>' +
     '<li><a href="alumni-contact.html#alumni" style="color:#c7cede;text-decoration:none;">Alumni</a></li>' +
     '<li><a href="alumni-contact.html#contact" style="color:#c7cede;text-decoration:none;">Contact</a></li></ul></div></div>' +
-    '<div style="border-top:1px solid #33405e;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13.5px;color:#98a3bd;">' +
+    '<div style="border-top:1px solid #33405e;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:#98a3bd;">' +
     '<span>© ' + new Date().getFullYear() + ' Department of Physics, Vikram Dev University.' + (GC ? ' <span id="visitorCount" style="margin-left:14px;color:#c7cede;"></span>' : '') + '</span>' +
     '<span>तमसो मा ज्योतिर्गमय — From darkness, lead me to light.</span>' +
-    (window.SITE_UPDATED ? '<span style="width:100%;font-size:12px;color:#7f8aa6;">Site updated: ' + esc(window.SITE_UPDATED) + '</span>' : '') + '</div></div></footer>';
+    (window.SITE_UPDATED ? '<span style="width:100%;font-size:14px;color:#7f8aa6;">Site updated: ' + esc(window.SITE_UPDATED) + '</span>' : '') + '</div></div></footer>';
 
   /* visitor counter (GoatCounter): switched on by GOATCOUNTER_CODE in data.js; nothing happens while it is empty */
   if (GC) {
@@ -113,7 +117,22 @@
 
   /* the header goes in at once (this script sits right under the placeholder), so it is there before the rest of the page loads */
   var h = document.getElementById('site-header');
-  if (h) h.outerHTML = header + ticker;
+  if (!document.getElementById('layoutCss')) {
+    var ls = document.createElement('style'); ls.id = 'layoutCss';
+    ls.textContent = '.skip-link{position:absolute;left:-9999px;top:8px;z-index:3000;background:#fff;color:#141d33;font-weight:700;padding:10px 16px;border:2px solid #b8862e;text-decoration:none;}' +
+      '.skip-link:focus{left:8px;}' +
+      '.ticker-wrap:hover .ticker-track,.ticker-wrap:focus-within .ticker-track{animation-play-state:paused !important;}' +
+      '@media (prefers-reduced-motion: reduce){.ticker-track{animation:none !important;}.ticker-dup{display:none;}.ticker-viewport{white-space:normal !important;}#tickerPause{display:none;}}';
+    document.head.appendChild(ls);
+  }
+  if (h) h.outerHTML = '<a class="skip-link" href="#top">Skip to main content</a>' + header + ticker;
+  var pb = document.getElementById('tickerPause');
+  if (pb) pb.addEventListener('click', function () {
+    var tr = document.querySelector('.ticker-track'), paused = pb.getAttribute('aria-pressed') === 'true';
+    if (tr) tr.style.animationPlayState = paused ? 'running' : 'paused';
+    pb.setAttribute('aria-pressed', paused ? 'false' : 'true');
+    pb.textContent = paused ? 'Pause' : 'Play';
+  });
   function putFooter() { var f = document.getElementById('site-footer'); if (f) f.outerHTML = footer; showVisitors(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', putFooter); else putFooter();
 })();

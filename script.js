@@ -8,7 +8,7 @@
   var SVG_MAIL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink:0;"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg>';
   var SVG_SCHOLAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex-shrink:0;"><path d="M12 4L3 9l9 5 7.5-4.2V15"></path><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5"></path></svg>';
   var SVG_RG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex-shrink:0;"><circle cx="6" cy="7" r="2.3"></circle><circle cx="18" cy="7" r="2.3"></circle><circle cx="12" cy="17" r="2.3"></circle><path d="M7.7 8.7L10.5 15M16.3 8.7L13.5 15M8.3 7h7.4"></path></svg>';
-  var LINK = 'display:inline-flex;align-items:center;gap:6px;color:#2f5d58;text-decoration:none;font-size:13px;';
+  var LINK = 'display:inline-flex;align-items:center;gap:6px;color:#2f5d58;text-decoration:none;font-size:14px;';
 
   /* faculty who have study materials (resources in data.js with "faculty": id) */
   var OWNERS = {};
@@ -30,15 +30,15 @@
     return '<div style="border-top:2px solid #b8862e;padding-top:20px;display:flex;flex-direction:column;">' +
       '<div style="width:140px;height:140px;border-radius:50%;background:#141d33;color:#d9ab5c;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:40px;margin-bottom:18px;overflow:hidden;border:1.5px solid #d9ab5c;flex-shrink:0;">' + avatar + '</div>' +
       '<h3 style="font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;margin:0 0 2px;color:#1c2430;">' + esc(name) + '</h3>' +
-      '<div style="color:#b8862e;font-size:13.5px;font-weight:600;margin-bottom:8px;">' + esc(c.role) + '</div>' +
+      '<div style="color:#8a6016;font-size:14px;font-weight:600;margin-bottom:8px;">' + esc(c.role) + '</div>' +
       (c.spec ? '<p style="color:#5b6472;font-size:14.5px;margin:0 0 6px;">' + esc(c.spec) + '</p>' : '') +
       (c.researchFocus ? '<p style="color:#5b6472;font-size:14.5px;margin:0 0 6px;"><strong style="color:#1c2430;">Research focus:</strong> ' + esc(c.researchFocus) + '</p>' : '') +
-      (c.phone ? '<p style="color:#5b6472;font-size:13.5px;margin:0 0 6px;"><a href="tel:+91' + esc(c.phone) + '" style="display:inline-flex;align-items:center;gap:6px;color:#2f5d58;text-decoration:none;">' + SVG_PHONE + '<span>+91-' + esc(c.phone) + '</span></a></p>' : '') +
+      (c.phone ? '<p style="color:#5b6472;font-size:14px;margin:0 0 6px;"><a href="tel:+91' + esc(c.phone) + '" style="display:inline-flex;align-items:center;gap:6px;color:#2f5d58;text-decoration:none;">' + SVG_PHONE + '<span>+91-' + esc(c.phone) + '</span></a></p>' : '') +
       '<div style="display:flex;flex-direction:column;gap:6px;margin-top:2px;">' + emails + links + '</div>' +
       '<div style="display:flex;gap:14px;margin-top:8px;">' +
-      (c.cv ? '<a href="' + esc(c.cv) + '" target="_blank" rel="noopener" style="color:#2f5d58;font-size:13.5px;font-weight:600;text-decoration:none;">View CV</a>' : '') +
-      (OWNERS[id] ? '<a href="faculty-details.html?id=' + esc(id) + '#materials" style="color:#2f5d58;font-size:13.5px;font-weight:600;text-decoration:none;">Study materials &#8250;</a>' : '') +
-      (c.noDetails ? '' : '<a href="faculty-details.html?id=' + esc(id) + '" style="color:#b8862e;font-size:13.5px;font-weight:600;text-decoration:none;">Details &#8250;</a>') +
+      (c.cv ? '<a href="' + esc(c.cv) + '" target="_blank" rel="noopener" style="color:#2f5d58;font-size:14px;font-weight:600;text-decoration:none;">View CV</a>' : '') +
+      (OWNERS[id] ? '<a href="faculty-details.html?id=' + esc(id) + '#materials" style="color:#2f5d58;font-size:14px;font-weight:600;text-decoration:none;">Study materials &#8250;</a>' : '') +
+      (c.noDetails ? '' : '<a href="faculty-details.html?id=' + esc(id) + '" style="color:#8a6016;font-size:14px;font-weight:600;text-decoration:none;">Details &#8250;</a>') +
       '</div></div>';
   }
 
@@ -87,7 +87,7 @@
         var n = x === 'All' ? LIVE.length : LIVE.filter(function (r) { return r.type === x; }).length;
         return chip(x + ' (' + n + ')', state.type === x, 14, '7px 14px', 'type', x);
       }).join('');
-      $('resProgChips').innerHTML = PROGS.map(function (x) { return chip(x, state.prog === x, 13.5, '5px 12px', 'prog', x); }).join('');
+      $('resProgChips').innerHTML = PROGS.map(function (x) { return chip(x, state.prog === x, 14, '5px 12px', 'prog', x); }).join('');
       var q = state.q.trim().toLowerCase();
       var shown = ALL.filter(function (r) {
         return (state.type === 'All' || r.type === state.type) && (state.prog === 'All' || r.programme === state.prog) &&
@@ -114,7 +114,7 @@
   function noticeCards(group) {
     return NT.filter(function (n) { return n.group === group; }).map(function (n) {
       return '<div style="border:1px solid #ddd6c4;background:#fbf9f3;padding:18px 20px;display:flex;flex-direction:column;">' +
-        '<span style="align-self:flex-start;font-weight:700;font-size:12px;color:#2f5d58;background:#e4eeec;padding:2px 9px;border-radius:2px;margin-bottom:10px;">' + esc(n.tag) + '</span>' +
+        '<span style="align-self:flex-start;font-weight:700;font-size:14px;color:#2f5d58;background:#e4eeec;padding:2px 9px;border-radius:2px;margin-bottom:10px;">' + esc(n.tag) + '</span>' +
         '<h4 style="font-size:16px;margin:0 0 6px;">' + esc(n.title) + '</h4>' +
         '<p style="color:#5b6472;font-size:14.5px;margin:0 0 10px;">' + esc(n.text) + '</p>' +
         (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener" style="color:#2f5d58;font-weight:600;font-size:14.5px;text-decoration:none;margin-top:auto;">' + esc(n.linkText || 'Read more') + ' \u203a</a>' : '') + '</div>';
@@ -146,7 +146,7 @@
   if ($('achGroups')) {
     $('achGroups').innerHTML = AC.filter(function (g) { return g.images && g.images.length; }).map(function (g) {
       return '<div style="margin-bottom:26px;"><h3 style="font-size:18px;margin-bottom:4px;">' + esc(g.title) + '</h3>' +
-        (g.note ? '<p style="color:#5b6472;font-size:13.5px;margin:0 0 12px;">' + esc(g.note) + '</p>' : '<div style="height:8px;"></div>') +
+        (g.note ? '<p style="color:#5b6472;font-size:14px;margin:0 0 12px;">' + esc(g.note) + '</p>' : '<div style="height:8px;"></div>') +
         '<div style="display:flex;flex-wrap:wrap;gap:10px;">' + g.images.map(function (im) {
           var sz = im.portrait ? 'width:100px;height:140px;object-position:top;' : 'width:140px;height:100px;';
           return '<a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" style="' + sz + 'object-fit:cover;display:block;border:1px solid #ddd6c4;border-radius:4px;"></a>';
@@ -156,7 +156,7 @@
   if ($('achTable')) {
     var LBL = ['Name', 'Category / Batch', 'Result', 'Date'];
     $('achTable').innerHTML = '<table class="ach-table" style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px;"><thead><tr>' +
-      ['Name', 'Category / Batch', 'Result', 'Date'].map(function (h) { return '<th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid #1c2430;font-size:13.5px;color:#5b6472;">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      ['Name', 'Category / Batch', 'Result', 'Date'].map(function (h) { return '<th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
       AC.map(function (g) {
         return '<tr><td colspan="4" class="ach-group" style="padding:16px 0 6px;font-weight:700;color:#1c2430;">' + esc(g.title) + '</td></tr>' +
           g.rows.map(function (r) {
@@ -184,11 +184,11 @@
         return '<a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"></a>';
       }).join('');
       return '<div style="border:1px solid #ddd6c4;border-top:3px solid #b8862e;background:#fbf9f3;padding:22px;margin-bottom:24px;">' +
-        '<div style="color:#b8862e;font-weight:600;font-size:14px;margin-bottom:6px;">Our Alumni</div>' +
+        '<div style="color:#8a6016;font-weight:600;font-size:14px;margin-bottom:6px;">Our Alumni</div>' +
         '<h3 style="font-size:20px;margin-bottom:4px;">' + esc(v.name) + (v.batch ? ' <span style="font-family:\'Source Sans 3\',sans-serif;font-weight:500;font-size:16px;color:#5b6472;">(' + esc(v.batch) + ')</span>' : '') + '</h3>' +
         '<p style="color:#5b6472;font-size:15px;margin:0 0 16px;">' + esc(v.text || '') + '</p>' +
         '<div class="' + ((v.images || []).length === 3 ? 'visit-grid' : 'visit-many') + '">' + ims + '</div>' +
-        '<p style="color:#7a8290;font-size:12.5px;margin:8px 0 0;">Tap a photo to see it full size.</p></div>';
+        '<p style="color:#5f6877;font-size:14px;margin:8px 0 0;">Tap a photo to see it full size.</p></div>';
     }).join('');
   }
 
@@ -201,13 +201,13 @@
     if (EV.length) {
       $('upcomingBody').innerHTML = EV.map(function (e) {
         return '<div style="margin-bottom:28px;">' +
-          '<div style="color:#b8862e;font-weight:600;font-size:14px;margin-bottom:6px;">Upcoming event</div>' +
+          '<div style="color:#8a6016;font-weight:600;font-size:14px;margin-bottom:6px;">Upcoming event</div>' +
           '<h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px;">' + esc(e.title) + '</h2>' +
           '<p style="font-size:17px;margin:0 0 4px;"><strong>' + esc(e.talk || '') + '</strong>' + (e.speaker ? ' &mdash; ' + esc(e.speaker) : '') + '</p>' +
           (e.affiliation ? '<p style="color:#5b6472;font-size:15px;margin:0 0 4px;">' + esc(e.affiliation) + '</p>' : '') +
           '<p style="color:#5b6472;font-size:15px;margin:0 0 18px;">' + esc([e.when, e.venue].filter(Boolean).join(' \u00b7 ')) + '</p>' +
           (e.image ? '<a href="' + esc(e.image) + '" target="_blank" rel="noopener" style="display:block;max-width:900px;border:1px solid #ddd6c4;background:#fbf9f3;"><img src="' + esc(e.image) + '" alt="' + esc(e.alt || e.title) + '" style="display:block;width:100%;height:auto;"></a>' +
-            '<p style="color:#7a8290;font-size:12.5px;margin:6px 0 0;">Tap the flyer to see it full size.</p>' : '') +
+            '<p style="color:#5f6877;font-size:14px;margin:6px 0 0;">Tap the flyer to see it full size.</p>' : '') +
           '</div>';
       }).join('');
       $('upcoming').hidden = false;
@@ -220,7 +220,7 @@
     $('homeHighlight').innerHTML =
       '<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;border:1px solid #ddd6c4;background:#fbf9f3;padding:20px 22px;">' +
       (im0 ? '<a href="student-life.html#achievements"><img src="' + esc(im0.src) + '" alt="' + esc(im0.alt) + '" loading="lazy" style="width:140px;height:100px;object-fit:cover;display:block;border:1px solid #ddd6c4;border-radius:4px;"></a>' : '') +
-      '<div style="flex:1;min-width:220px;"><div style="color:#b8862e;font-weight:600;font-size:13.5px;margin-bottom:4px;">Latest achievement</div>' +
+      '<div style="flex:1;min-width:220px;"><div style="color:#8a6016;font-weight:600;font-size:14px;margin-bottom:4px;">Latest achievement</div>' +
       '<h3 style="font-size:18px;margin-bottom:4px;">' + esc(r0[0] || '') + ' &mdash; ' + esc(r0[2] || '') + '</h3>' +
       '<p style="color:#5b6472;font-size:14.5px;margin:0 0 8px;">' + esc(r0[1] || '') + ' &middot; ' + esc(g0.title) + (g0.rows.length > 1 ? ' (+' + (g0.rows.length - 1) + ' more)' : '') + '</p>' +
       '<a href="student-life.html#achievements" style="color:#2f5d58;font-weight:600;font-size:14.5px;text-decoration:none;">All achievements \u203a</a></div></div>';
@@ -228,7 +228,7 @@
   var SF = window.SEMINAR_FORM || '';
   var SFBTN = function (mt) { return '<a href="' + esc(SF) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:' + mt + 'px;background:#2f5d58;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;padding:10px 18px;">Register to give a talk \u203a</a>'; };
   if ($('seminarForm') && SF) {
-    $('seminarForm').innerHTML = SFBTN(14) + '<p style="color:#5b6472;font-size:13.5px;margin:8px 0 0;">Want to give a talk? Fill this short Google Form to register for the Friday seminar.</p>';
+    $('seminarForm').innerHTML = SFBTN(14) + '<p style="color:#5b6472;font-size:14px;margin:8px 0 0;">Want to give a talk? Fill this short Google Form to register for the Friday seminar.</p>';
   }
   if ($('homeSeminar') && SF) {
     $('homeSeminar').innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border:1px solid #ddd6c4;border-left:3px solid #b8862e;background:#fbf9f3;padding:18px 22px;">' +
