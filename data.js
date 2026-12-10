@@ -42,6 +42,7 @@ window.RESOURCES = [
 //   label: the underlined link text   text: the rest of the sentence   url: where it goes   external: true = opens in a new tab
 window.ALERTS = [
   {"label": "Student resources", "text": " — question papers, notes & slides", "url": "resources.html"},
+  {"label": "Departmental Seminar", "text": " — 11 Dec, 10:30 AM, Seminar Hall, followed by Science Communication Club activities", "url": "index.html#upcoming", "until": "2026-12-11"},
   {"label": "Friday Seminar", "text": " — want to give a talk? Register with the short form", "url": "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9dqxHqxUWZY0ythMUBwM/viewform", "external": true},
   {"label":"Student Clubs","text":" — register to join a department club","url":"student-life.html#clubs"}
 ];
@@ -103,7 +104,9 @@ window.SOCIAL = {
 
 // UPCOMING EVENTS - shown on the Home page under "Upcoming event". An event disappears by itself the day after its date.
 //   date: "YYYY-MM-DD" (last day to show)   image: the flyer in assets/   Leave the list empty ([]) to hide the section.
-window.EVENTS = [];
+window.EVENTS = [
+  {"title": "Departmental Seminar", "talk": "Student seminar talks", "affiliation": "Rahul Sahu — Light Fidelity (Li-Fi) · Jyotiranjan Das — Laser principle · Shraddha Suman Bardhan — Why ice floats on its liquid. The seminar will be followed by scientific activities by the Science Communication Club.", "date": "2026-12-11", "when": "Friday, 11 December 2026 · 10:30 AM", "venue": "Department Seminar Hall"}
+];
 
 // MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
 //   guide = the faculty member's id from facultyData.js. To add another batch or course, copy the whole { ... } group below.
@@ -162,7 +165,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "5 Dec 2026 · v14";
+window.SITE_UPDATED = "10 Dec 2026 · v15";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
