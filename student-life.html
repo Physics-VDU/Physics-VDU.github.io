@@ -35,13 +35,30 @@
       <p style="color:#c7cede;font-size:17px;margin:0;">Seminars, clubs, achievements and activities beyond the classroom.</p>
     </div>
   </div>
-<div style="max-width:1140px;margin:0 auto;padding:22px 24px 0;display:flex;flex-wrap:wrap;gap:10px;"><a href="#activities" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Activities</a><a href="#clubs" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Clubs</a><a href="#achievements" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Achievements</a><a href="gallery.html" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Gallery</a></div>
+<div style="max-width:1140px;margin:0 auto;padding:22px 24px 0;display:flex;flex-wrap:wrap;gap:10px;"><a href="#activities" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Activities</a><a href="#clubs" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Clubs</a><a href="#spectrum" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Wall magazine</a><a href="#achievements" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Achievements</a><a href="gallery.html" style="display:inline-block;padding:7px 16px;border:1.5px solid #c9c1ab;border-radius:999px;color:#1c2430;text-decoration:none;font-weight:600;font-size:14px;">Gallery</a></div>
+<style>
+details.exp > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+details.exp > summary::-webkit-details-marker{display:none;}
+details.exp[open] > summary .exp-chev{transform:rotate(180deg);}
+.exp-chev{color:#8a6016;font-size:14px;flex-shrink:0;transition:transform .2s ease;}
+</style>
 <section id="activities" style="padding:56px 0;border-top:1px solid #ddd6c4;">
     <div style="max-width:1140px;margin:0 auto;padding:0 24px;">
       <div style="max-width:56ch;margin-bottom:32px;">
         <div style="color:#8a6016;font-weight:600;font-size:14px;margin-bottom:8px;">Beyond the classroom</div>
         <h2 style="font-size:clamp(26px,3.4vw,36px);">Student activities</h2>
         <p style="color:#5b6472;font-size:17px;">A space for students to put their own curiosity and creativity on display, alongside the department's talks and lectures.</p>
+      </div>
+
+      <div style="background:#fbf9f3;border:1px solid #ddd6c4;border-left:3px solid #b8862e;padding:20px 24px;margin-bottom:28px;">
+        <h3 style="font-size:17px;margin-bottom:12px;">Seminar Secretaries</h3>
+        <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 24px;margin:0;">
+          <div><dt style="font-size:14px;color:#5b6472;">PG 2nd Year</dt><dd style="margin:2px 0 0;font-weight:600;">Md Toufik Khan</dd></div>
+          <div><dt style="font-size:14px;color:#5b6472;">PG 1st Year</dt><dd style="margin:2px 0 0;font-weight:600;">Rashmi Ranjan Raut</dd></div>
+          <div><dt style="font-size:14px;color:#5b6472;">UG 3rd Year</dt><dd style="margin:2px 0 0;color:#5f6877;">Will be announced soon</dd></div>
+          <div><dt style="font-size:14px;color:#5b6472;">UG 2nd Year</dt><dd style="margin:2px 0 0;font-weight:600;">Preetam Ranjan Banik</dd></div>
+          <div><dt style="font-size:14px;color:#5b6472;">UG 1st Year</dt><dd style="margin:2px 0 0;font-weight:600;">Pritiparnna Chouhan</dd></div>
+        </dl>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;">
@@ -72,7 +89,8 @@
         </figure>
       </div>
 
-      <h3 style="font-size:17px;margin:32px 0 16px;">Past seminars</h3>
+      <details class="exp" style="margin-top:32px;">
+        <summary style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;color:#1c2430;padding:10px 2px;border-bottom:2px solid #b8862e;"><span>Past seminars <span style="font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:14px;color:#5b6472;">(9)</span></span><span class="exp-chev" aria-hidden="true">▼</span></summary>
       <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;">
         <li class="sem-item" style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid #ddd6c4;">
           <span style="color:#5b6472;font-size:14px;">11 Dec 2026</span>
@@ -177,16 +195,8 @@
           </div>
         </li>
       </ul>
+      </details>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:center;background:#fbf9f3;border:1px solid #ddd6c4;padding:28px;margin-top:40px;margin-bottom:8px;">
-        <img src="assets/spectrum-wall-magazine.jpg" alt="SPECTRUM wall magazine noticeboard, with student-made posters, illustrations and physics explainers" style="width:100%;height:100%;object-fit:cover;border:1px solid #ddd6c4;">
-        <div>
-          <h3 style="font-size:19px;margin-bottom:10px;">Wall Magazine — SPECTRUM</h3>
-          <p style="color:#5b6472;font-size:15px;margin:0 0 10px;">SPECTRUM is entirely student-made — posters, illustrations, physics explainers, quizzes and puzzles that students research, design and put up themselves. It's as much a showcase of creativity as it is of physics, and it's refreshed with new editions through the year.</p>
-        </div>
-      </div>
-
-      <p style="margin-top:24px;color:#5b6472;font-size:14.5px;"><em>Student secretaries for SPECTRUM, seminars and other activities will be elected and given formal roles going forward — details to follow.</em></p>
     </div>
   </section>
 <section id="clubs" style="padding:56px 0;border-top:1px solid #ddd6c4;">
@@ -212,6 +222,22 @@
         <div style="color:#5b6472;font-size:14.5px;">Pick one club or several. Every club is open to students of all years &mdash; the only thing you need is curiosity and a little time.</div></div>
         <div id="clubsRegister"><a href="https://docs.google.com/forms/d/1G6T766HQKOGxuplNtCPODt6VpyFdaQIMXFwpbETAdZg/viewform" target="_blank" rel="noopener" style="display:inline-block;background:#2f5d58;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;">Register for a club &#8250;</a></div>
       </div>
+    </div>
+  </section>
+  <section id="spectrum" style="padding:40px 0;border-top:1px solid #ddd6c4;">
+    <div style="max-width:1140px;margin:0 auto;padding:0 24px;">
+      <details class="exp">
+        <summary style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(22px,3vw,28px);color:#1c2430;padding:10px 2px;border-bottom:2px solid #b8862e;"><span>Wall Magazine &mdash; SPECTRUM</span><span class="exp-chev" aria-hidden="true">▼</span></summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:center;background:#fbf9f3;border:1px solid #ddd6c4;padding:28px;margin-top:16px;">
+        <img src="assets/spectrum-wall-magazine.jpg" alt="SPECTRUM wall magazine noticeboard, with student-made posters, illustrations and physics explainers" style="width:100%;height:100%;object-fit:cover;border:1px solid #ddd6c4;">
+        <div>
+          <h3 style="font-size:19px;margin-bottom:10px;">Wall Magazine — SPECTRUM</h3>
+          <p style="color:#5b6472;font-size:15px;margin:0 0 10px;">SPECTRUM is entirely student-made — posters, illustrations, physics explainers, quizzes and puzzles that students research, design and put up themselves. It's as much a showcase of creativity as it is of physics, and it's refreshed with new editions through the year.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;color:#5b6472;font-size:14.5px;"><em>Student secretaries for SPECTRUM and other activities will be elected and given formal roles going forward — details to follow.</em></p>
+      </details>
     </div>
   </section>
   <section id="achievements" style="padding:56px 0;border-top:1px solid #ddd6c4;">
