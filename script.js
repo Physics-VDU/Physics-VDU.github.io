@@ -147,7 +147,8 @@
             : '<p style="color:#5f6877;font-size:14.5px;margin:12px 0 0;">More details coming soon.</p>';
           return '<details class="club-card" style="border:1px solid #ddd6c4;background:#fbf9f3;">' +
             '<summary style="cursor:pointer;list-style:none;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
-            '<span><span style="display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.3;margin-bottom:4px;">' + esc(c.name) + '</span>' +
+            (c.logo ? '<img src="' + esc(c.logo) + '" alt="' + esc(c.name) + ' club logo" loading="lazy" style="width:56px;height:56px;border-radius:50%;flex-shrink:0;display:block;">' : '') +
+            '<span style="flex:1;min-width:0;"><span style="display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.3;margin-bottom:4px;">' + esc(c.name) + '</span>' +
             '<span style="display:block;color:#5b6472;font-size:14.5px;">' + esc(c.text) + '</span></span>' +
             '<span class="club-chev" aria-hidden="true" style="color:#8a6016;font-size:14px;flex-shrink:0;padding-top:4px;transition:transform .2s ease;">\u25bc</span></summary>' +
             '<div style="padding:0 18px 4px;border-top:1px solid #ece6d6;">' + body + '</div></details>';
