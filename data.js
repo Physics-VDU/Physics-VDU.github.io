@@ -42,7 +42,6 @@ window.RESOURCES = [
 //   label: the underlined link text   text: the rest of the sentence   url: where it goes   external: true = opens in a new tab
 window.ALERTS = [
   {"label": "Student resources", "text": " — question papers, notes & slides", "url": "resources.html"},
-  {"label": "Departmental Seminar", "text": " — 11 Dec, 10:30 AM, Seminar Hall, followed by Science Communication Club activities", "url": "index.html#upcoming", "until": "2026-12-11"},
   {"label": "Friday Seminar", "text": " — want to give a talk? Register with the short form", "url": "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9dqxHqxUWZY0ythMUBwM/viewform", "external": true},
   {"label":"Student Clubs","text":" — register to join a department club","url":"student-life.html#clubs"}
 ];
@@ -58,8 +57,10 @@ window.NOTICES = [
 ];
 
 // STUDENT CLUBS (Student Life page). One line per club: group = the heading it appears under, name, text = one short line. Add or delete lines freely.
+//   Each club opens when clicked. Optional: "more" = a longer description shown when opened; "images" = photos shown when opened, as {"src": "assets/file.jpg", "alt": "what the photo shows", "caption": "short caption"}.
+//   A club with neither shows "More details coming soon."
 window.CLUBS = [
-  {"group": "Science & Learning", "name": "Science Communication", "text": "Explain science in simple words — through talks, posters, short videos and social media — to classmates, schools and the community."},
+  {"group": "Science & Learning", "name": "Science Communication", "text": "Explain science in simple words — through talks, posters, short videos and social media — to classmates, schools and the community.", "more": "Part of the department's outreach program. The club works on documentary and science demonstration videos, live experiments and hands-on demos for school kids, popular science talks with student speakers, and a videography team that makes videos for the department channel.", "images": [{"src": "assets/science-communication-demo-11dec.jpg", "alt": "Students gathered around a table watching a demonstration with eggs in glasses of water", "caption": "Science Communication Club demonstration after the Departmental Seminar, 11 Dec 2026"}]},
   {"group": "Science & Learning", "name": "Astrophysics", "text": "Look up and wonder: sky-watching, discussions on stars, galaxies and the universe, and short talks by members."},
   {"group": "Science & Learning", "name": "AI Club", "text": "Explore how artificial intelligence can help in learning and problem solving — and talk honestly about its limits."},
   {"group": "Science & Learning", "name": "JAM / GATE / Competitive Exams Group", "text": "Prepare together: peer study groups, problem-solving sessions and shared resources for JAM, GATE, CSIR-NET and other exams."},
@@ -104,9 +105,7 @@ window.SOCIAL = {
 
 // UPCOMING EVENTS - shown on the Home page under "Upcoming event". An event disappears by itself the day after its date.
 //   date: "YYYY-MM-DD" (last day to show)   image: the flyer in assets/   Leave the list empty ([]) to hide the section.
-window.EVENTS = [
-  {"title": "Departmental Seminar", "talk": "Student seminar talks", "affiliation": "Rahul Sahu — Light Fidelity (Li-Fi) · Jyotiranjan Das — Laser principle · Shraddha Suman Bardhan — Why ice floats on its liquid. The seminar will be followed by scientific activities by the Science Communication Club.", "date": "2026-12-11", "when": "Friday, 11 December 2026 · 10:30 AM", "venue": "Department Seminar Hall"}
-];
+window.EVENTS = [];
 
 // MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
 //   guide = the faculty member's id from facultyData.js. To add another batch or course, copy the whole { ... } group below.
@@ -165,7 +164,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "10 Dec 2026 · v15";
+window.SITE_UPDATED = "11 Dec 2026 · v16";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
