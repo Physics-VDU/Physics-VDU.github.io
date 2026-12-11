@@ -135,19 +135,22 @@
     CL.forEach(function (c) { if (!cby[c.group]) { cby[c.group] = []; cg.push(c.group); } cby[c.group].push(c); });
     $('clubsGrid').innerHTML = cg.map(function (g) {
       return '<div style="margin-bottom:26px;"><h3 style="font-size:18px;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #b8862e;">' + esc(g) + '</h3>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;">' + cby[g].map(function (c) {
+        '<div style="display:grid;grid-template-columns:1fr;gap:12px;align-items:start;">' + cby[g].map(function (c) {
           var imgs = (c.images || []).map(function (im) {
-            return '<figure style="margin:14px 0 0;"><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || c.name) + '" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #ddd6c4;"></a>' +
+            return '<figure style="margin:0 0 14px;"><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || c.name) + '" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #ddd6c4;"></a>' +
               (im.caption ? '<figcaption style="color:#5b6472;font-size:14px;margin-top:6px;">' + esc(im.caption) + '</figcaption>' : '') + '</figure>';
           }).join('');
-          var body = (c.more ? '<p style="color:#1c2430;font-size:15px;margin:12px 0 0;">' + esc(c.more) + '</p>' : '') + imgs;
-          if (!body) body = '<p style="color:#5f6877;font-size:14.5px;margin:12px 0 0;">More details coming soon.</p>';
+          var body = (c.more || imgs)
+            ? '<div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;margin-top:14px;">' +
+              (c.more ? '<div style="flex:1 1 320px;min-width:0;"><p style="color:#1c2430;font-size:15.5px;margin:0;">' + esc(c.more) + '</p></div>' : '') +
+              (imgs ? '<div style="flex:1 1 320px;max-width:480px;min-width:0;">' + imgs + '</div>' : '') + '</div>'
+            : '<p style="color:#5f6877;font-size:14.5px;margin:12px 0 0;">More details coming soon.</p>';
           return '<details class="club-card" style="border:1px solid #ddd6c4;background:#fbf9f3;">' +
             '<summary style="cursor:pointer;list-style:none;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
             '<span><span style="display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.3;margin-bottom:4px;">' + esc(c.name) + '</span>' +
             '<span style="display:block;color:#5b6472;font-size:14.5px;">' + esc(c.text) + '</span></span>' +
             '<span class="club-chev" aria-hidden="true" style="color:#8a6016;font-size:14px;flex-shrink:0;padding-top:4px;transition:transform .2s ease;">\u25bc</span></summary>' +
-            '<div style="padding:0 16px 16px;border-top:1px solid #ece6d6;">' + body + '</div></details>';
+            '<div style="padding:0 18px 4px;border-top:1px solid #ece6d6;">' + body + '</div></details>';
         }).join('') + '</div></div>';
     }).join('');
   }
