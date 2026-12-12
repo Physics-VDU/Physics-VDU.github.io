@@ -34,8 +34,22 @@ window.RESOURCES = [
   {"title": "Unit 2 - Model Q&A", "course": "Foundations of Physical Sciences in IKS (P105)", "faculty": "bikash-chandra-swain", "unit": "Unit 2", "unitTitle": "Observational Frameworks, Time Measurement and Calendrics", "type": "Model Q&A", "programme": "M.Sc.", "semester": "1st Year", "year": "", "url": "https://drive.google.com/file/d/1yeABLCRGDW7s_3dUaMzhEW4jfP6E38Gi/view?usp=sharing", "added": "2026-11-11"},
   {"title": "Unit 3 - Model Q&A", "course": "Foundations of Physical Sciences in IKS (P105)", "faculty": "bikash-chandra-swain", "unit": "Unit 3", "unitTitle": "Indian Astronomy and Celestial Mechanics", "type": "Model Q&A", "programme": "M.Sc.", "semester": "1st Year", "year": "", "url": "", "added": ""},
   {"title": "Unit 4 - Model Q&A", "course": "Foundations of Physical Sciences in IKS (P105)", "faculty": "bikash-chandra-swain", "unit": "Unit 4", "unitTitle": "Development of Materials Science and Modern Physics in India", "type": "Model Q&A", "programme": "M.Sc.", "semester": "1st Year", "year": "", "url": "", "added": ""},
+  {"title": "Unit 4, Part 1 - Lecture Notes", "course": "Digital Systems", "faculty": "bikash-chandra-swain", "unit": "Unit 4, Part 1", "unitTitle": "Computer Organization and Memory", "type": "Lecture Notes", "programme": "", "semester": "", "year": "", "url": "https://drive.google.com/file/d/1nPQAgbRMbsywvK0SL17QRDlfsGoKGP3H/view?usp=sharing", "added": "2026-12-11"},
+  {"title": "Unit 4, Part 2 - Lecture Notes", "course": "Digital Systems", "faculty": "bikash-chandra-swain", "unit": "Unit 4, Part 2", "unitTitle": "Shift Registers", "type": "Lecture Notes", "programme": "", "semester": "", "year": "", "url": "https://drive.google.com/file/d/1I1409ocT8_d6y7HCR7AWZn4W1cEZtctT/view?usp=sharing", "added": "2026-12-11"},
+  {"title": "Unit 4, Part 3 - Lecture Notes", "course": "Digital Systems", "faculty": "bikash-chandra-swain", "unit": "Unit 4, Part 3", "unitTitle": "Counters", "type": "Lecture Notes", "programme": "", "semester": "", "year": "", "url": "https://drive.google.com/file/d/14lcekJiM38Eh2KMvHOsVXUdzyXFdrxJQ/view?usp=sharing", "added": "2026-12-11"},
   {"title": "Homework", "course": "Quantum Mechanics and Application", "type": "Assignments & Labs", "programme": "B.Sc. (Hons)", "semester": "", "year": "", "deadline": "3 Oct 2026", "url": "https://drive.google.com/file/d/1O1iSHDztxwCg9Vq0i9yhDfaZaMNVoS93/view?usp=sharing", "added": "2026-09-29"}
 ];
+
+// PREVIOUS YEAR QUESTIONS (top of the Resources page).
+//   QUESTION_PAPERS_FOLDER: the Google Drive folder that holds all previous year question papers (set to "Anyone with the link can view").
+//   Students are asked to email papers they have to vdu.physics@gmail.com; add them to the folder and they appear for everyone. Leave "" to hide the folder card.
+window.QUESTION_PAPERS_FOLDER = "https://drive.google.com/drive/folders/1rwNVw4bHuGbPD6hM6zVqkJ-aP-tCngtY?usp=sharing";
+
+// OPTIONAL semester-wise list shown under the folder card (leave the list empty [] to show only the folder card). One line per semester; each opens when clicked.
+//   group: the heading the semester appears under    semester: the name shown on the row
+//   years: the exam years inside that semester (newest first)    papers: {"title": "Subject / paper name", "url": "Google Drive link"} for each file; an empty list shows "Coming soon"
+//   Example line:  {"programme": "UG", "group": "Undergraduate (B.Sc. Hons)", "semester": "1st Semester", "years": [{"year": "2025", "papers": [{"title": "Mechanics", "url": "https://drive.google.com/file/d/.../view?usp=sharing"}]}]},
+window.QUESTION_PAPERS = [];
 
 // ALERTS - the scrolling bar at the top of every page. One line per alert; delete a line when its deadline is over.
 //   until: (optional) last date to show the alert, as "YYYY-MM-DD"; it disappears by itself after that day
@@ -165,7 +179,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "11 Dec 2026 · v16";
+window.SITE_UPDATED = "12 Dec 2026 · v19";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

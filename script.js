@@ -277,3 +277,43 @@
     show(0);
   }
 })();
+
+/* Previous year question papers (Resources page): one expandable row per semester, from QUESTION_PAPERS in data.js */
+(function () {
+  var box = document.getElementById('qpList');
+  if (!box) return;
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fbox = document.getElementById('qpFolder');
+  if (fbox && window.QUESTION_PAPERS_FOLDER) {
+    fbox.innerHTML = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border:1px solid #ddd6c4;border-top:3px solid #b8862e;background:#fbf9f3;padding:20px 22px;">' +
+      '<div style="max-width:62ch;"><div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;margin-bottom:4px;">Previous year questions \u2014 Google Drive folder</div>' +
+      '<div style="color:#5b6472;font-size:15px;">Question papers of earlier years, collected in one folder. More papers are added from time to time.</div></div>' +
+      '<a href="' + esc(window.QUESTION_PAPERS_FOLDER) + '" target="_blank" rel="noopener" style="background:#2f5d58;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:11px 20px;white-space:nowrap;">Open the folder \u203a</a></div>';
+  }
+  if (!document.getElementById('qpCss')) {
+    var st = document.createElement('style'); st.id = 'qpCss';
+    st.textContent = '.qp-card summary::-webkit-details-marker{display:none;}.qp-card[open] .qp-chev{transform:rotate(180deg);}';
+    document.head.appendChild(st);
+  }
+  var Q = window.QUESTION_PAPERS || [], order = [], by = {};
+  Q.forEach(function (q) { var g = q.group || q.programme || 'Question papers'; if (!by[g]) { by[g] = []; order.push(g); } by[g].push(q); });
+  box.innerHTML = order.map(function (g) {
+    return '<h3 style="font-size:18px;margin:28px 0 12px;">' + esc(g) + '</h3><div style="display:grid;grid-template-columns:1fr;gap:10px;">' + by[g].map(function (q) {
+      var yrs = q.years || [], files = 0;
+      yrs.forEach(function (y) { (y.papers || []).forEach(function (p) { if (p.url) files++; }); });
+      var body = yrs.map(function (y) {
+        var ps = (y.papers || []).filter(function (p) { return p.url; });
+        var inner = ps.length ? ps.map(function (p) {
+          return '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 0;border-top:1px solid #ece6d6;"><span style="font-size:15px;">' + esc(p.title) + '</span>' +
+            '<a href="' + esc(p.url) + '" target="_blank" rel="noopener" style="background:#2f5d58;color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:7px 16px;white-space:nowrap;">Download \u203a</a></div>';
+        }).join('') : '<div style="color:#5f6877;font-size:14.5px;padding:6px 0 0;">Coming soon</div>';
+        return '<div style="padding:12px 0 4px;"><div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;margin-bottom:2px;">' + esc(y.year) + '</div>' + inner + '</div>';
+      }).join('');
+      return '<details class="qp-card" style="border:1px solid #ddd6c4;background:#fbf9f3;"><summary style="cursor:pointer;list-style:none;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;">' +
+        '<span><span style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;">' + esc(q.programme ? q.programme + ' \u2013 ' : '') + esc(q.semester) + '</span> ' +
+        '<span style="font-size:14px;font-weight:600;color:#5b6472;">(' + yrs.length + (yrs.length === 1 ? ' year' : ' years') + (files ? ', ' + files + (files === 1 ? ' paper' : ' papers') : '') + ')</span></span>' +
+        '<span class="qp-chev" aria-hidden="true" style="color:#8a6016;font-size:14px;flex-shrink:0;transition:transform .2s ease;">\u25bc</span></summary>' +
+        '<div style="padding:0 18px 14px;border-top:1px solid #ece6d6;">' + body + '</div></details>';
+    }).join('') + '</div>';
+  }).join('');
+})();
