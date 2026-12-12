@@ -51,6 +51,10 @@ window.QUESTION_PAPERS_FOLDER = "https://drive.google.com/drive/folders/1rwNVw4b
 //   Example line:  {"programme": "UG", "group": "Undergraduate (B.Sc. Hons)", "semester": "1st Semester", "years": [{"year": "2025", "papers": [{"title": "Mechanics", "url": "https://drive.google.com/file/d/.../view?usp=sharing"}]}]},
 window.QUESTION_PAPERS = [];
 
+// TEMPLATES & FORMATS (Resources page, under the previous year questions): the Google Drive folder with department templates
+//   (e.g. master's project / thesis template, title page, certificates, declaration, seminar and internship report formats). Leave "" to hide the card.
+window.TEMPLATES_FOLDER = "https://drive.google.com/drive/folders/1RBQ127mDfnDyejW-9k8865yYwmcPYAOs?usp=sharing";
+
 // ALERTS - the scrolling bar at the top of every page. One line per alert; delete a line when its deadline is over.
 //   until: (optional) last date to show the alert, as "YYYY-MM-DD"; it disappears by itself after that day
 //   label: the underlined link text   text: the rest of the sentence   url: where it goes   external: true = opens in a new tab
@@ -124,6 +128,7 @@ window.EVENTS = [];
 
 // MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
 //   guide = the faculty member's id from facultyData.js. To add another batch or course, copy the whole { ... } group below.
+//   title (optional): the student's project title, added to a student's line like  {"roll": "PHYS25-001", "name": "...", "guide": "...", "title": "Project title"}. Until it is given, "To be announced" is shown.
 window.PROJECTS = [
   {
     "title": "P-405: Project & Seminar",
@@ -157,6 +162,12 @@ window.PROJECTS = [
   }
 ];
 
+// UNDERGRADUATE GUIDANCE - shown on a faculty member's Details page under "Undergraduate Guidance": B.Sc. students doing an internship,
+//   preparing a seminar, or a mini project under that person. One line per student; the section is hidden for a person who has none.
+//   guide = the faculty member's id from facultyData.js   type = e.g. "Internship", "Seminar guidance", "Mini project"   title = topic   year = e.g. "2026"
+//   Example:  {"guide": "preeti-das", "student": "Student Name", "roll": "BS(P)25-000", "type": "Internship", "title": "Topic of the work", "year": "2026"},
+window.UG_GUIDANCE = [];
+
 // GALLERY SLIDES - img = file in assets/, caption shown under the photo.
 window.SLIDES = [
   {"img": "assets/faculty-group-1.jpg", "caption": "Department Faculty"},
@@ -179,7 +190,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "12 Dec 2026 · v19";
+window.SITE_UPDATED = "12 Dec 2026 · v20";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

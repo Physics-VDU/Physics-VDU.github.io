@@ -290,6 +290,13 @@
       '<div style="color:#5b6472;font-size:15px;">Question papers of earlier years, collected in one folder. More papers are added from time to time.</div></div>' +
       '<a href="' + esc(window.QUESTION_PAPERS_FOLDER) + '" target="_blank" rel="noopener" style="background:#2f5d58;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:11px 20px;white-space:nowrap;">Open the folder \u203a</a></div>';
   }
+  var tbox = document.getElementById('tplFolder');
+  if (tbox && window.TEMPLATES_FOLDER) {
+    tbox.innerHTML = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;border:1px solid #ddd6c4;border-top:3px solid #b8862e;background:#fbf9f3;padding:20px 22px;">' +
+      '<div style="max-width:62ch;"><div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;margin-bottom:4px;">Templates and formats \u2014 Google Drive folder</div>' +
+      '<div style="color:#5b6472;font-size:15px;">Department templates, such as the master\u2019s project or thesis format with title page and certificates.</div></div>' +
+      '<a href="' + esc(window.TEMPLATES_FOLDER) + '" target="_blank" rel="noopener" style="background:#2f5d58;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:11px 20px;white-space:nowrap;">Open the folder \u203a</a></div>';
+  }
   if (!document.getElementById('qpCss')) {
     var st = document.createElement('style'); st.id = 'qpCss';
     st.textContent = '.qp-card summary::-webkit-details-marker{display:none;}.qp-card[open] .qp-chev{transform:rotate(180deg);}';
