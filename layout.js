@@ -27,7 +27,7 @@
     '<div class="hdr-inner" style="max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">' +
     '<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">' +
     '<span style="width:44px;height:44px;border-radius:50%;border:1.5px solid #d9ab5c;background:#fbf9f3;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><img src="assets/logo.jpg" alt="Vikram Dev University logo" style="width:100%;height:100%;object-fit:cover;"></span>' +
-    '<span style="line-height:1.25;"><span style="display:block;font-size:14px;letter-spacing:0.02em;color:#b8c0d4;">Vikram Dev University, Jayapur</span>' +
+    '<span style="line-height:1.25;"><span style="display:block;font-size:14px;letter-spacing:0.02em;color:#b8c0d4;">Vikram Dev University, Jeypore</span>' +
     '<span style="display:block;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;">Department of Physics</span></span></a>' +
     '<nav class="site-nav" aria-label="Main" style="display:flex;gap:20px;flex-wrap:wrap;row-gap:6px;">' + nav + '</nav></div></header>';
 
@@ -71,7 +71,7 @@
     '<footer style="background:#141d33;color:#c7cede;margin-top:0;"><div style="max-width:1140px;margin:0 auto;padding:44px 24px 24px;">' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;margin-bottom:32px;">' +
     '<div><h4 style="color:#fff;font-size:17px;">Department of Physics</h4>' +
-    '<p style="font-size:14.5px;margin:0 0 14px;">Vikram Dev University, Jayapur, Koraput, Odisha, India. Part of the university that carries forward Jeypore College, founded 1947.</p>' +
+    '<p style="font-size:14.5px;margin:0 0 14px;">Vikram Dev University, Jeypore, Koraput, Odisha, India. Part of the university that carries forward Jeypore College, founded 1947.</p>' +
     '<p style="font-size:14px;margin:0;"><a href="mailto:vdu.physics@gmail.com" style="color:#d9ab5c;text-decoration:none;">vdu.physics@gmail.com</a></p>' + socialBlock + '</div>' +
     '<div><h4 style="color:#fff;font-size:15px;">Quick links</h4><ul style="list-style:none;padding:0;margin:0;font-size:14.5px;line-height:2;">' +
     '<li><a href="https://vikramdevuniversity.ac.in/#/home" target="_blank" rel="noopener" style="color:#c7cede;text-decoration:none;">University home</a></li>' +

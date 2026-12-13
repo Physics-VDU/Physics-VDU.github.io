@@ -82,7 +82,7 @@ const FACULTY = {
       </ul>`,
       membership: "Reviewer, Elsevier journal <em>Vacuum</em>.",
       experience: `<ul>
-        <li>Guest faculty (Assistant Professor), Department of Physics, Vikram Dev University, Jayapur, Odisha (Jan 2026 &ndash; Present).</li>
+        <li>Guest faculty (Assistant Professor), Department of Physics, Vikram Dev University, Jeypore, Odisha (Jan 2026 &ndash; Present).</li>
         <li>Guest lecturer, Department of Physics, Model Degree College, Boudh, Odisha (July 2025 &ndash; Jan 2026).</li>
       </ul>`
     }
