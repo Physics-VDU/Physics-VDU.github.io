@@ -29,7 +29,7 @@ body{margin:0;background:#f6f2e8;color:#1c2430;font-family:"Source Sans 3",-appl
       section h2{font-size:26px !important;}
       .hero-ctas{flex-direction:column;gap:10px !important;}
       .hero-ctas a{display:block !important;text-align:center;padding:13px 18px !important;}
-      .hero-art{max-width:240px !important;}
+      .hero-art{max-width:100% !important;}
       /* head of department card */
       .hod-card{grid-template-columns:1fr !important;padding:20px !important;gap:18px !important;}
       /* programmes + achievements tables become stacked cards */

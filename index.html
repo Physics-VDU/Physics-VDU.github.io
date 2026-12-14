@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261212">
+<link rel="stylesheet" href="styles.css?v=20261213">
 <script>
 /* old links such as /#resources keep working: send them to the right page */
 (function(){var m={about:'about.html',facilities:'about.html#facilities',programmes:'programmes.html',resources:'resources.html',faculty:'faculty.html',research:'faculty.html#research',activities:'student-life.html#activities',achievements:'student-life.html#achievements',gallery:'gallery.html',notices:'news.html',alumni:'alumni-contact.html#alumni',contact:'alumni-contact.html#contact'};
@@ -47,21 +47,12 @@ var h=location.hash.replace('#','');if(m[h])location.replace(m[h]);})();
         </div>
       </div>
       <div class="hero-art" style="width:100%;max-width:420px;margin:0 auto;">
-        <svg viewBox="0 0 420 340" style="width:100%;height:auto;" aria-hidden="true">
-          <g style="animation:spin 22s linear infinite;transform-origin:210px 170px;">
-            <ellipse cx="210" cy="170" rx="170" ry="60" fill="none" stroke="#d9ab5c" stroke-width="1" opacity="0.8"></ellipse>
-            <circle cx="380" cy="170" r="5" fill="#d9ab5c"></circle>
-          </g>
-          <g style="animation:spinrev 28s linear infinite;transform-origin:210px 170px;">
-            <ellipse cx="210" cy="170" rx="120" ry="120" transform="rotate(35 210 170)" fill="none" stroke="#40507a" stroke-width="1"></ellipse>
-            <circle cx="309" cy="240" r="4.5" fill="#d9ab5c"></circle>
-          </g>
-          <g style="animation:spin 18s linear infinite;transform-origin:210px 170px;">
-            <ellipse cx="210" cy="170" rx="170" ry="60" transform="rotate(115 210 170)" fill="none" stroke="#d9ab5c" stroke-width="1" opacity="0.8"></ellipse>
-            <circle cx="120" cy="235" r="4" fill="#d9ab5c"></circle>
-          </g>
-          <circle cx="210" cy="170" r="12" fill="#2f5d58"></circle>
-        </svg>
+        <canvas id="heroCanvas" width="420" height="340" style="display:block;width:100%;height:auto;aspect-ratio:420/340;"></canvas>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;">
+          <div id="heroDots" style="display:flex;gap:12px;align-items:center;"></div>
+          <button type="button" id="heroPause" aria-pressed="false" style="font:inherit;font-size:14px;font-weight:600;color:#eaf3f1;background:transparent;border:1.5px solid #9bbcb7;border-radius:3px;padding:3px 14px;cursor:pointer;">Pause</button>
+        </div>
+        <p id="heroCaption" style="color:#c7cede;font-size:14.5px;margin:10px 0 0;min-height:4.4em;"></p>
       </div>
     </div>
   </section>
@@ -130,5 +121,6 @@ var h=location.hash.replace('#','');if(m[h])location.replace(m[h]);})();
 <script src="facultyData.js?v=20261212"></script>
 <script src="resources.js?v=20261212"></script>
 <script src="script.js?v=20261212"></script>
+<script src="hero.js?v=20261213"></script>
 </body>
 </html>
