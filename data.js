@@ -171,10 +171,11 @@ window.UG_GUIDANCE = [];
 // GALLERY SLIDES - img = file in assets/, caption shown under the photo.
 window.SLIDES = [
   {"img": "assets/faculty-group-1.jpg", "caption": "Department Faculty"},
-  {"img": "assets/ug-1st-year-batch.jpg", "caption": "UG 1st Year Batch"},
+  {"img": "assets/pg-2nd-year-students.jpg", "caption": "PG 2nd Year Students"},
   {"img": "assets/pg-1st-year-students.jpg", "caption": "PG 1st Year Students"},
-  {"img": "assets/ug-5th-minor-students.jpg", "caption": "UG 5th Minor Students"},
   {"img": "assets/ug-5th-semester-students.jpg", "caption": "UG 5th Semester Students"},
+  {"img": "assets/ug-5th-minor-students.jpg", "caption": "UG 5th Minor Students"},
+  {"img": "assets/ug-1st-year-batch.jpg", "caption": "UG 1st Year Batch"},
   {"img": "assets/faculty-group-2.jpg", "caption": "Department Faculty"},
   {"img": "assets/electronics-lab.jpg", "caption": "Electronics Lab"},
   {"img": "assets/seminar-presenter.jpg", "caption": "Departmental Seminar — 18 Sep 2026"},
@@ -190,7 +191,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "12 Dec 2026 · v21";
+window.SITE_UPDATED = "14 Dec 2026 · v22";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
