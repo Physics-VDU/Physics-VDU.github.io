@@ -30,11 +30,30 @@
   var open = {};
 
   /* Teaching Materials: study resources in data.js that carry this person's id ("faculty": id) */
-  var V = window.VDU;
+  var V = window.VDU, subOpen = {}, subs = [];
   if (V) {
     var mine = V.allResources().filter(function (r) { return r.faculty === id; });
-    var m = V.groupsHtml(mine);
-    if (m.live) secs.materials = m.html;
+    var PG = [['msc', 'M.Sc.', /^m\.?\s?sc/i], ['bsc', 'B.Sc. (Hons)', /^b\.?\s?sc/i]];
+    var left = mine.slice();
+    PG.forEach(function (g) {
+      var part = left.filter(function (r) { return g[2].test(r.programme || ''); });
+      left = left.filter(function (r) { return part.indexOf(r) < 0; });
+      var m = V.groupsHtml(part);
+      subs.push({ key: g[0], label: g[1], html: m.html, live: m.live });
+    });
+    if (left.length) { var mo = V.groupsHtml(left); if (mo.live) subs.push({ key: 'other', label: 'Other courses', html: mo.html, live: mo.live }); }
+  } else {
+    subs = [{ key: 'msc', label: 'M.Sc.', html: '', live: 0 }, { key: 'bsc', label: 'B.Sc. (Hons)', html: '', live: 0 }];
+  }
+  secs.materials = '__MATERIALS__';   /* every profile gets a Lecture Notes section; filled by materialsHtml() */
+  function materialsHtml() {
+    return subs.map(function (u) {
+      var on = (u.key in subOpen) ? subOpen[u.key] : u.live > 0;
+      return '<details data-sub="' + u.key + '"' + (on ? ' open' : '') + ' style="border:1px solid #ddd6c4;background:#fbf9f3;margin-bottom:10px;">' +
+        '<summary style="cursor:pointer;padding:12px 16px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;color:#1c2430;">' + esc(u.label) +
+        ' <span style="font-family:\'Source Sans 3\',sans-serif;font-weight:600;font-size:14px;color:#5b6472;">(' + u.live + (u.live === 1 ? ' file' : ' files') + ')</span></summary>' +
+        '<div style="padding:4px 16px 14px;">' + (u.live ? u.html : '<p style="color:#5f6877;margin:8px 0 0;">Lecture notes will be added soon.</p>') + '</div></details>';
+    }).join('');
   }
   /* Master's project students guided by this person (PROJECTS in data.js) */
   var TH = 'text-align:left;padding:6px 10px 6px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;';
@@ -67,7 +86,7 @@
   ORDER.splice(ri + 1, 0, ['ugGuidance', 'Undergraduate Guidance']);
   ORDER.splice(ri + 1, 0, ['mscProjects', 'Master\u2019s Project Students']);   /* right after Area of Research, like a research group */
   ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
-  ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', (p.sections && p.sections.teaching) ? 'Teaching Materials' : 'Teaching']);
+  ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', 'Lecture Notes']);
   if (location.hash === '#materials') open.materials = true;
   function sections() {
     return ORDER.filter(function (s) { return secs[s[0]]; }).map(function (s) {
@@ -75,17 +94,18 @@
       return '<div style="border-bottom:1px solid #ddd6c4;">' +
         '<button data-k="' + k + '" aria-expanded="' + on + '" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:16px 4px;display:flex;justify-content:space-between;align-items:center;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;color:#1c2430;">' +
         '<span>' + esc(s[1]) + '</span><span style="color:#8a6016;font-size:14px;transform:rotate(' + (on ? 180 : 0) + 'deg);transition:transform .2s ease;">\u25bc</span></button>' +
-        '<div class="acc-body" style="max-height:' + (on ? '9000px' : '0') + ';padding:0 4px;font-size:15px;"><div style="padding-bottom:18px;">' + secs[k] + '</div></div></div>';
+        '<div class="acc-body" style="max-height:' + (on ? '9000px' : '0') + ';padding:0 4px;font-size:15px;"><div style="padding-bottom:18px;">' + (k === 'materials' ? materialsHtml() : secs[k]) + '</div></div></div>';
     }).join('');
   }
   var box = document.getElementById('person');
   function draw() { box.innerHTML = head + sections(); }
+  box.addEventListener('toggle', function (e) { var d = e.target, k = d.getAttribute && d.getAttribute('data-sub'); if (k) subOpen[k] = d.open; }, true);
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-k]'); if (!b) return;
     open[b.getAttribute('data-k')] = !open[b.getAttribute('data-k')]; draw();
   });
   draw();
-  if (location.hash === '#materials' && secs.materials) {
+  if (location.hash === '#materials') {
     var mb = box.querySelector('button[data-k="materials"]');
     if (mb) setTimeout(function () { mb.scrollIntoView({ block: 'start' }); }, 50);
   }

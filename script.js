@@ -161,31 +161,38 @@
     $('clubsRegister').innerHTML = '<a href="' + esc(CF) + '" target="_blank" rel="noopener" style="display:inline-block;background:#2f5d58;color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;">Register for a club \u203a</a>';
   }
 
-  /* ---------- achievements ---------- */
+  /* ---------- achievements: one expandable block per event (newest open, others closed) ---------- */
   var AC = window.ACHIEVEMENTS || [];
   if ($('achGroups')) {
-    $('achGroups').innerHTML = AC.filter(function (g) { return g.images && g.images.length; }).map(function (g) {
-      return '<div style="margin-bottom:26px;"><h3 style="font-size:18px;margin-bottom:4px;">' + esc(g.title) + '</h3>' +
-        (g.note ? '<p style="color:#5b6472;font-size:14px;margin:0 0 12px;">' + esc(g.note) + '</p>' : '<div style="height:8px;"></div>') +
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;">' + g.images.map(function (im) {
-          var sz = im.portrait ? 'width:100px;height:140px;object-position:top;' : 'width:140px;height:100px;';
-          return '<a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" style="' + sz + 'object-fit:cover;display:block;border:1px solid #ddd6c4;border-radius:4px;"></a>';
-        }).join('') + '</div></div>';
-    }).join('');
-  }
-  if ($('achTable')) {
     var LBL = ['Name', 'Category / Batch', 'Result', 'Date'];
-    $('achTable').innerHTML = '<table class="ach-table" style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px;"><thead><tr>' +
-      ['Name', 'Category / Batch', 'Result', 'Date'].map(function (h) { return '<th style="text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      AC.map(function (g) {
-        return '<tr><td colspan="4" class="ach-group" style="padding:16px 0 6px;font-weight:700;color:#1c2430;">' + esc(g.title) + '</td></tr>' +
-          g.rows.map(function (r) {
-            return '<tr style="border-bottom:1px solid #ddd6c4;">' + r.map(function (c, i) {
-              return '<td data-label="' + LBL[i] + '" style="padding:8px 10px 8px ' + (i ? '10px' : '0') + ';">' + (i === 0 ? '<strong>' + esc(c) + '</strong>' : esc(c)) + '</td>';
-            }).join('') + '</tr>';
-          }).join('');
-      }).join('') + '</tbody></table>';
+    var TH = 'text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;';
+    var BTN = 'font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 16px;border-radius:999px;border:1.5px solid #c9c1ab;background:#fbf9f3;color:#1c2430;';
+    var blocks = AC.map(function (g, gi) {
+      var n = (g.rows || []).length;
+      var imgs = (g.images && g.images.length) ? '<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;">' + g.images.map(function (im) {
+        var sz = im.portrait ? 'width:100px;height:140px;object-position:top;' : 'width:140px;height:100px;';
+        return '<a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" style="' + sz + 'object-fit:cover;display:block;border:1px solid #ddd6c4;border-radius:4px;"></a>';
+      }).join('') + '</div>' : '';
+      var tbl = n ? '<div style="overflow-x:auto;"><table class="ach-table" style="width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px;"><thead><tr>' +
+        LBL.map(function (h) { return '<th style="' + TH + '">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        g.rows.map(function (r) {
+          return '<tr style="border-bottom:1px solid #ddd6c4;">' + r.map(function (c, i) {
+            return '<td data-label="' + LBL[i] + '" style="padding:8px 10px 8px ' + (i ? '10px' : '0') + ';">' + (i === 0 ? '<strong>' + esc(c) + '</strong>' : esc(c)) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>' : '';
+      return '<details class="ach-block"' + (gi === 0 ? ' open' : '') + ' style="border:1px solid #ddd6c4;background:#fbf9f3;margin-bottom:12px;">' +
+        '<summary style="cursor:pointer;padding:14px 18px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.3;color:#1c2430;">' + esc(g.title) +
+        (n ? ' <span style="font-family:\'Source Sans 3\',sans-serif;font-weight:600;font-size:14px;color:#5b6472;">(' + n + (n === 1 ? ' entry' : ' entries') + ')</span>' : '') + '</summary>' +
+        '<div style="padding:0 18px 16px;">' + (g.note ? '<p style="color:#5b6472;font-size:14px;margin:0 0 12px;">' + esc(g.note) + '</p>' : '') + imgs + tbl + '</div></details>';
+    }).join('');
+    $('achGroups').innerHTML = (AC.length > 1 ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><button type="button" data-ach="open" style="' + BTN + '">Expand all</button><button type="button" data-ach="close" style="' + BTN + '">Collapse all</button></div>' : '') + blocks;
+    $('achGroups').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-ach]'); if (!b) return;
+      var on = b.getAttribute('data-ach') === 'open';
+      Array.prototype.forEach.call($('achGroups').querySelectorAll('details.ach-block'), function (d) { d.open = on; });
+    });
   }
+  if ($('achTable')) $('achTable').innerHTML = '';
 
   /* ---------- alumni visits (Alumni page) ---------- */
   var AV = window.ALUMNI_VISITS || [];
@@ -219,16 +226,23 @@
     var EV = (window.EVENTS || []).filter(function (e) { return !e.date || e.date >= today; })
       .sort(function (a, b) { return (a.date || '').localeCompare(b.date || ''); });
     if (EV.length) {
+      var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       $('upcomingBody').innerHTML = EV.map(function (e) {
-        return '<div style="margin-bottom:28px;">' +
-          '<div style="color:#8a6016;font-weight:600;font-size:14px;margin-bottom:6px;">Upcoming event</div>' +
+        var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(e.date || '');
+        var tile = dm ? '<div aria-hidden="true" style="flex:0 0 auto;width:84px;background:#141d33;color:#d9ab5c;text-align:center;padding:12px 6px 10px;border-bottom:4px solid #b8862e;">' +
+          '<div style="font-size:14px;font-weight:700;letter-spacing:0.08em;">' + MON[+dm[2] - 1] + '</div>' +
+          '<div style="font-family:Fraunces,Georgia,serif;font-size:38px;font-weight:600;line-height:1.05;color:#fff;">' + (+dm[3]) + '</div>' +
+          '<div style="font-size:14px;color:#c7cede;">' + dm[1] + '</div></div>' : '';
+        return '<div style="margin-bottom:28px;border:2px solid #b8862e;background:#fff7e3;box-shadow:0 4px 18px rgba(184,134,46,0.18);padding:24px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;">' + tile +
+          '<div style="flex:1 1 300px;min-width:0;">' +
+          '<span style="display:inline-block;background:#b8862e;color:#1c1404;font-weight:700;font-size:14px;padding:3px 12px;border-radius:2px;margin-bottom:10px;">Upcoming event</span>' +
           '<h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px;">' + esc(e.title) + '</h2>' +
-          '<p style="font-size:17px;margin:0 0 4px;"><strong>' + esc(e.talk || '') + '</strong>' + (e.speaker ? ' &mdash; ' + esc(e.speaker) : '') + '</p>' +
+          (e.talk || e.speaker ? '<p style="font-size:17px;margin:0 0 4px;"><strong>' + esc(e.talk || '') + '</strong>' + (e.speaker ? ' &mdash; ' + esc(e.speaker) : '') + '</p>' : '') +
           (e.affiliation ? '<p style="color:#5b6472;font-size:15px;margin:0 0 4px;">' + esc(e.affiliation) + '</p>' : '') +
-          '<p style="color:#5b6472;font-size:15px;margin:0 0 18px;">' + esc([e.when, e.venue].filter(Boolean).join(' \u00b7 ')) + '</p>' +
+          '<p style="color:#1c2430;font-weight:600;font-size:16px;margin:0 0 ' + (e.image ? '18' : '0') + 'px;">' + esc([e.when, e.venue].filter(Boolean).join(' \u00b7 ')) + '</p>' +
           (e.image ? '<a href="' + esc(e.image) + '" target="_blank" rel="noopener" style="display:block;max-width:900px;border:1px solid #ddd6c4;background:#fbf9f3;"><img src="' + esc(e.image) + '" alt="' + esc(e.alt || e.title) + '" style="display:block;width:100%;height:auto;"></a>' +
             '<p style="color:#5f6877;font-size:14px;margin:6px 0 0;">Tap the flyer to see it full size.</p>' : '') +
-          '</div>';
+          '</div></div>';
       }).join('');
       $('upcoming').hidden = false;
     }
