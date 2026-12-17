@@ -106,7 +106,7 @@ const FACULTY = {
     card: {"researchFocus": "Experimental Condensed Matter Physics, Thin Films, Photodetector, Adsorption Activity"},
     name: "Dr. Santilata Sahoo, PhD", initials: "SS", role: "Assistant Professor (Guest Faculty)", spec: "M.Sc. in Physics, CSIR NET (LS), GATE, GSET",
     phone: "7735682240", emails: [],
-    links: [{ label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=NRxgZFYAAAAJ&hl=en" }],
+    links: [{ label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=S1469rEAAAAJ&hl=en" }],
     cv: "cv/santilata-sahoo.pdf", avatarSrc: "assets/santilata-sahoo.jpg",
     sections: {
       research: "Experimental Condensed Matter Physics, Thin Films, Photodetector, Adsorption Activity.",

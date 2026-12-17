@@ -89,8 +89,7 @@ window.CLUBS = [
   {"group": "Creative & Media", "name": "Photography & Videography", "text": "Capture the department's moments — events, experiments and campus life — and build your visual storytelling skills."},
   {"group": "Creative & Media", "name": "Music", "text": "Sing, play and perform — a space for musicians of every level."},
   {"group": "Creative & Media", "name": "Dance", "text": "Move, rehearse and perform together at department and campus events."},
-  {"group": "Community & Environment", "name": "Garden & Eco Club", "text": "Care for our new department garden and take small, practical steps for a greener campus."},
-  {"group": "Community & Environment", "name": "Zero-Waste & Upcycling", "text": "Reduce, reuse and reinvent — turn waste into something useful and beautiful."},
+  {"group": "Community & Environment", "name": "Eco Club", "text": "Care for our department garden, take small practical steps for a greener campus, and turn waste into something useful and beautiful.", "more": "The Eco Club brings together three activities: caring for the department garden, small practical steps towards a greener campus, and waste management — reducing, reusing and upcycling what would otherwise be thrown away.", "images": [{"src": "assets/eco-club-hibiscus.jpg", "alt": "A pink hibiscus flower in bloom on a potted plant", "caption": "A hibiscus in bloom, 26 Nov 2026"}]},
   {"group": "Community & Environment", "name": "School Outreach", "text": "Visit schools to share simple experiments and inspire young students to love science."},
   {"group": "Sports & Wellbeing", "name": "Sports", "text": "Stay active and enjoy team spirit through games and friendly matches."}
 ];
@@ -191,7 +190,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "14 Dec 2026 · v22";
+window.SITE_UPDATED = "17 Dec 2026 · v24";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").
