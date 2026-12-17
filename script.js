@@ -140,10 +140,11 @@
             return '<figure style="margin:0 0 14px;"><a href="' + esc(im.src) + '" target="_blank" rel="noopener"><img src="' + esc(im.src) + '" alt="' + esc(im.alt || c.name) + '" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #ddd6c4;"></a>' +
               (im.caption ? '<figcaption style="color:#5b6472;font-size:14px;margin-top:6px;">' + esc(im.caption) + '</figcaption>' : '') + '</figure>';
           }).join('');
-          var body = (c.more || imgs)
+          var lk = (c.link && c.link.url) ? '<p style="margin:14px 0 0;width:100%;"><a href="' + esc(c.link.url) + '" target="_blank" rel="noopener" style="color:#2f5d58;font-weight:600;font-size:15px;text-decoration:none;">' + esc(c.link.label || 'See more') + ' \u203a</a></p>' : '';
+          var body = (c.more || imgs || lk)
             ? '<div style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start;margin-top:14px;">' +
               (c.more ? '<div style="flex:1 1 320px;min-width:0;"><p style="color:#1c2430;font-size:15.5px;margin:0;">' + esc(c.more) + '</p></div>' : '') +
-              (imgs ? '<div style="flex:1 1 320px;max-width:480px;min-width:0;">' + imgs + '</div>' : '') + '</div>'
+              (imgs ? '<div style="flex:1 1 320px;max-width:480px;min-width:0;">' + imgs + '</div>' : '') + lk + '</div>'
             : '<p style="color:#5f6877;font-size:14.5px;margin:12px 0 0;">More details coming soon.</p>';
           return '<details class="club-card" style="border:1px solid #ddd6c4;background:#fbf9f3;">' +
             '<summary style="cursor:pointer;list-style:none;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +

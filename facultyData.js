@@ -200,8 +200,8 @@ const FACULTY = {
   "gopal-hansdah": {
     card: {"researchFocus": "III-Nitride Semiconductors, Pyroelectric Effects & Thermal Transport, Optoelectronic Applications", "objectPosition": "center"},
     name: "Dr. Gopal Hansdah, PhD", initials: "GH", role: "Assistant Professor (Guest Faculty)", spec: "",
-    links: [{ label: "ResearchGate profile", url: "https://www.researchgate.net/profile/Gopal-Hansdah" }],
-    phone: "9668811405", emails: [],
+    links: [{ label: "Google Scholar profile", url: "https://scholar.google.com/citations?hl=en&user=kEYnK4QAAAAJ&view_op=list_works&sortby=pubdate" }, { label: "ResearchGate profile", url: "https://www.researchgate.net/profile/Gopal-Hansdah" }],
+    phone: "9668811405", emails: ["gopalhansdah25@gmail.com"],
     cv: "cv/gopal-hansdah.pdf", avatarSrc: "assets/gopal-hansdah.jpg",
     sections: { research: "III-Nitride Semiconductors, Pyroelectric Effects & Thermal Transport, Optoelectronic Applications." }
   },
