@@ -90,7 +90,7 @@ const FACULTY = {
   "paramananda-padhi": {
     card: {"researchFocus": "Fluid Dynamics, Bio-Physics, Quantum Computing, Numerical Methods", "personName": "Dr. Paramananda Padhi, PhD"},
     name: "Paramananda Padhi, PhD", initials: "PP", role: "Assistant Professor (Guest Faculty)", spec: "",
-    phone: "9439335979", emails: ["cfdphy@outlook.com"], links: [],
+    phone: "9439335979", emails: ["cfdphy@outlook.com"], links: [{ label: "Google Scholar profile", url: "https://scholar.google.com/citations?user=NRxgZFYAAAAJ&hl=en" }],
     cv: "cv/paramananda-padhi.pdf", avatarSrc: "assets/paramananda-padhi.jpg",
     sections: {
       research: "Fluid Dynamics, Bio-Physics, Quantum Computing, Numerical Methods.",
