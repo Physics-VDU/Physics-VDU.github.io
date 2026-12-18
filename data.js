@@ -164,6 +164,14 @@ window.PROJECTS = [
   }
 ];
 
+// B.Sc. INTERNSHIP STUDENTS - shown on each guide's Details page under "B.Sc. Internship Students" (hidden for a guide who has none).
+//   Same format as PROJECTS above: guide = the faculty member's id from facultyData.js; title (optional) = the student's internship topic.
+//   Example group (remove the leading // to use it):
+//   {"title": "B.Sc. Internship", "batch": "B.Sc. 2023 batch", "students": [
+//     {"roll": "BS(P)23-001", "name": "Student Name", "guide": "preeti-das", "title": "Topic of the internship"}
+//   ]}
+window.INTERNSHIPS = [];
+
 // UNDERGRADUATE GUIDANCE - shown on a faculty member's Details page under "Undergraduate Guidance": B.Sc. students doing an internship,
 //   preparing a seminar, or a mini project under that person. One line per student; the section is hidden for a person who has none.
 //   guide = the faculty member's id from facultyData.js   type = e.g. "Internship", "Seminar guidance", "Mini project"   title = topic   year = e.g. "2026"
@@ -193,7 +201,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "17 Dec 2026 · v29";
+window.SITE_UPDATED = "17 Dec 2026 · v31";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

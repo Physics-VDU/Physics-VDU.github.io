@@ -45,30 +45,39 @@
   } else {
     subs = [{ key: 'msc', label: 'M.Sc.', html: '', live: 0 }, { key: 'bsc', label: 'B.Sc. (Hons)', html: '', live: 0 }];
   }
-  secs.materials = '__MATERIALS__';   /* every profile gets a Lecture Notes section; filled by materialsHtml() */
+  /* support staff teach nothing, so they get no notes section - except lab staff who run practicals (Paresh): "Laboratory Notes" */
+  var LAB_NOTES = { 'paresh-samal': true };
+  var isSupport = ((FD.ORDER && FD.ORDER.support) || []).indexOf(id) >= 0;
+  var NOTES_LABEL = LAB_NOTES[id] ? 'Laboratory Notes' : 'Lecture Notes';
+  if (!isSupport || LAB_NOTES[id]) secs.materials = '__MATERIALS__';   /* filled by materialsHtml() */
   function materialsHtml() {
     return subs.map(function (u) {
       var on = (u.key in subOpen) ? subOpen[u.key] : u.live > 0;
       return '<details data-sub="' + u.key + '"' + (on ? ' open' : '') + ' style="border:1px solid #ddd6c4;background:#fbf9f3;margin-bottom:10px;">' +
         '<summary style="cursor:pointer;padding:12px 16px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;color:#1c2430;">' + esc(u.label) +
         ' <span style="font-family:\'Source Sans 3\',sans-serif;font-weight:600;font-size:14px;color:#5b6472;">(' + u.live + (u.live === 1 ? ' file' : ' files') + ')</span></summary>' +
-        '<div style="padding:4px 16px 14px;">' + (u.live ? u.html : '<p style="color:#5f6877;margin:8px 0 0;">Lecture notes will be added soon.</p>') + '</div></details>';
+        '<div style="padding:4px 16px 14px;">' + (u.live ? u.html : '<p style="color:#5f6877;margin:8px 0 0;">' + NOTES_LABEL + ' will be added soon.</p>') + '</div></details>';
     }).join('');
   }
-  /* Master's project students guided by this person (PROJECTS in data.js) */
+  /* student groups guided by this person: M.Sc. project students (PROJECTS) and B.Sc. internship students (INTERNSHIPS), both in data.js */
   var TH = 'text-align:left;padding:6px 10px 6px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;';
-  var projHtml = (window.PROJECTS || []).map(function (g) {
-    var st = (g.students || []).filter(function (s) { return s.guide === id; });
-    if (!st.length) return '';
-    return '<p style="margin:0 0 10px;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
-      '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
-      '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">Project title</th></tr></thead><tbody>' +
-      st.map(function (s) {
-        return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(s.name) + '</strong></td><td style="padding:8px 10px 8px 0;color:#5b6472;white-space:nowrap;">' + esc(s.roll) + '</td>' +
-          '<td style="padding:8px 0;">' + (s.title ? esc(s.title) : '<span style="color:#5f6877;">To be announced</span>') + '</td></tr>';
-      }).join('') + '</tbody></table>';
-  }).join('');
+  function studentGroups(list, titleHead) {
+    return (list || []).map(function (g) {
+      var st = (g.students || []).filter(function (s) { return s.guide === id; });
+      if (!st.length) return '';
+      return '<p style="margin:0 0 10px;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
+        '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
+        '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">' + titleHead + '</th></tr></thead><tbody>' +
+        st.map(function (s) {
+          return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(s.name) + '</strong></td><td style="padding:8px 10px 8px 0;color:#5b6472;white-space:nowrap;">' + esc(s.roll) + '</td>' +
+            '<td style="padding:8px 0;">' + (s.title ? esc(s.title) : '<span style="color:#5f6877;">To be announced</span>') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }).join('');
+  }
+  var projHtml = studentGroups(window.PROJECTS, 'Project title');
+  var internHtml = studentGroups(window.INTERNSHIPS, 'Internship title');
   if (projHtml) secs.mscProjects = projHtml;
+  if (internHtml) secs.bscInternships = internHtml;   /* hidden when this person guides none */
   /* Undergraduate guidance (UG_GUIDANCE in data.js): internships, seminar preparation, mini projects guided by this person; hidden when there are none */
   var ugRows = (window.UG_GUIDANCE || []).filter(function (r) { return r.guide === id; });
   if (ugRows.length) {
@@ -84,9 +93,10 @@
   var ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
   var ri = -1; ORDER.forEach(function (s, i) { if (s[0] === 'research') ri = i; });
   ORDER.splice(ri + 1, 0, ['ugGuidance', 'Undergraduate Guidance']);
-  ORDER.splice(ri + 1, 0, ['mscProjects', 'Master\u2019s Project Students']);   /* right after Area of Research, like a research group */
+  ORDER.splice(ri + 1, 0, ['mscProjects', 'Master\u2019s Project Students']);
+  ORDER.splice(ri + 2, 0, ['bscInternships', 'B.Sc. Internship Students']);   /* right after the M.Sc. project students */   /* right after Area of Research, like a research group */
   ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
-  ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', 'Lecture Notes']);
+  ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', NOTES_LABEL]);
   if (location.hash === '#materials') open.materials = true;
   function sections() {
     return ORDER.filter(function (s) { return secs[s[0]]; }).map(function (s) {
