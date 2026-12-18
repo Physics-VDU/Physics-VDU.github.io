@@ -164,7 +164,7 @@ window.PROJECTS = [
   }
 ];
 
-// B.Sc. INTERNSHIP STUDENTS - shown on each guide's Details page under "B.Sc. Internship Students" (hidden for a guide who has none).
+// B.Sc. INTERNSHIP STUDENTS - shown on each guide's Details page under "B.Sc. Internship Students" (every faculty profile shows the section; a guide with no students sees "No B.Sc. internship students assigned yet.").
 //   Same format as PROJECTS above: guide = the faculty member's id from facultyData.js; title (optional) = the student's internship topic.
 //   Example group (remove the leading // to use it):
 //   {"title": "B.Sc. Internship", "batch": "B.Sc. 2023 batch", "students": [
@@ -201,7 +201,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "17 Dec 2026 · v31";
+window.SITE_UPDATED = "17 Dec 2026 · v32";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

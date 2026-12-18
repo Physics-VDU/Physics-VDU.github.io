@@ -77,7 +77,13 @@
   var projHtml = studentGroups(window.PROJECTS, 'Project title');
   var internHtml = studentGroups(window.INTERNSHIPS, 'Internship title');
   if (projHtml) secs.mscProjects = projHtml;
-  if (internHtml) secs.bscInternships = internHtml;   /* hidden when this person guides none */
+  var isHss = ((FD.ORDER && FD.ORDER.hss) || []).indexOf(id) >= 0;   /* school teachers guide no B.Sc. interns */
+  if (!internHtml && !isSupport && !isHss) {   /* faculty always get the section, so the space is ready; support staff do not */
+    internHtml = '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
+      '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">Internship title</th></tr></thead><tbody>' +
+      '<tr><td colspan="3" style="padding:12px 0;color:#5f6877;">No B.Sc. internship students assigned yet.</td></tr></tbody></table>';
+  }
+  if (internHtml) secs.bscInternships = internHtml;
   /* Undergraduate guidance (UG_GUIDANCE in data.js): internships, seminar preparation, mini projects guided by this person; hidden when there are none */
   var ugRows = (window.UG_GUIDANCE || []).filter(function (r) { return r.guide === id; });
   if (ugRows.length) {
