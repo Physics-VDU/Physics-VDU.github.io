@@ -69,9 +69,9 @@
       count += st.length;
       return '<p style="margin:10px 0;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
         '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
-        '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">' + titleHead + '</th></tr></thead><tbody>' +
+        '<th style="' + TH + '">Student</th><th style="' + TH + 'padding-right:32px;">Roll no.</th><th style="' + TH + '">' + titleHead + '</th></tr></thead><tbody>' +
         st.map(function (s) {
-          return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(s.name) + '</strong></td><td style="padding:8px 10px 8px 0;color:#5b6472;white-space:nowrap;">' + esc(s.roll) + '</td>' +
+          return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(s.name) + '</strong></td><td style="padding:8px 32px 8px 0;color:#5b6472;white-space:nowrap;">' + (s.roll ? esc(s.roll) : '\u2014') + '</td>' +
             '<td style="padding:8px 0;">' + (s.title ? esc(s.title) : '<span style="color:#5f6877;">To be announced</span>') + '</td></tr>';
         }).join('') + '</tbody></table>';
     }).join('');
@@ -98,7 +98,7 @@
     secs.ugGuidance = '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:520px;"><thead><tr>' +
       '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">Type</th><th style="' + TH + '">Topic</th><th style="' + TH + '">Year</th></tr></thead><tbody>' +
       ugRows.map(function (r) {
-        return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(r.student) + '</strong></td><td style="padding:8px 10px 8px 0;color:#5b6472;white-space:nowrap;">' + esc(r.roll) + '</td>' +
+        return '<tr style="border-bottom:1px solid #ddd6c4;"><td style="padding:8px 10px 8px 0;"><strong>' + esc(r.student) + '</strong></td><td style="padding:8px 32px 8px 0;color:#5b6472;white-space:nowrap;">' + esc(r.roll) + '</td>' +
           '<td style="padding:8px 10px 8px 0;">' + esc(r.type) + '</td><td style="padding:8px 10px 8px 0;">' + esc(r.title) + '</td><td style="padding:8px 0;color:#5b6472;white-space:nowrap;">' + esc(r.year) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }

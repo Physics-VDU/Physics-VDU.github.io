@@ -125,7 +125,7 @@ window.SOCIAL = {
 // UPCOMING EVENTS - shown on the Home page under "Upcoming event". An event disappears by itself the day after its date.
 //   date: "YYYY-MM-DD" (last day to show)   image: the flyer in assets/   Leave the list empty ([]) to hide the section.
 window.EVENTS = [
-  {"title": "Departmental Seminar", "talk": "Student presentations \u2014 speakers and topics to be announced", "speaker": "", "affiliation": "", "when": "Friday, 8 January 2027 \u00b7 10:30 AM", "venue": "Department Seminar Hall", "date": "2027-01-08", "image": "", "alt": ""}
+  {"title": "Departmental Seminar", "talk": "Student presentations", "speakersNote": "Tentative speaker list \u2014 may change.", "speakers": [{"name": "Rasmi Ranjan Raut", "level": "PG 1st Year", "roll": "PHYS26-016", "topic": "Introduction to Graphene"}, {"name": "Liku Gouda", "level": "PG 1st Year", "roll": "PHYS26-015", "topic": "Cosmology"}, {"name": "Biswaranjan Biswal", "level": "PG 1st Year", "roll": "PHYS26-022", "topic": "Tokamak: The Architecture of Nuclear Fusion"}, {"name": "Sashikanta Jena", "level": "PG 2nd Year", "roll": "PHYS25-021", "topic": "Advance stealth technology"}], "speaker": "", "affiliation": "", "when": "Friday, 8 January 2027 \u00b7 10:30 AM", "venue": "Department Seminar Hall", "date": "2027-01-08", "image": "", "alt": ""}
 ];
 
 // MASTER'S PROJECT STUDENTS - shown on each guide's Details page under "Master's Project Students".
@@ -151,7 +151,7 @@ window.PROJECTS = [
       {"roll": "PHYS25-013", "name": "Sagarika Rath", "guide": "lipsa-rani-karna"},
       {"roll": "PHYS25-014", "name": "Sthiti Pragnya Satapathy", "guide": "gopal-hansdah"},
       {"roll": "PHYS25-015", "name": "Ankita Pattanaik", "guide": "alok-ranjan-sahoo"},
-      {"roll": "PHYS25-016", "name": "Jitendra Naik", "guide": "bikash-chandra-swain"},
+      {"roll": "PHYS25-016", "name": "Jitendra Naik", "guide": "bikash-chandra-swain", "title": "Understanding Biomolecular Conformational Changes through smFRET"},
       {"roll": "PHYS25-017", "name": "Jangyaseni Naik", "guide": "paramananda-padhi"},
       {"roll": "PHYS25-019", "name": "Nabin Siuniya", "guide": "aishwarya-madhuri"},
       {"roll": "PHYS25-020", "name": "Mamlesh Panigrahi", "guide": "santilata-sahoo"},
@@ -159,7 +159,7 @@ window.PROJECTS = [
       {"roll": "PHYS25-022", "name": "Om Prakash Panda", "guide": "lipsa-rani-karna"},
       {"roll": "PHYS25-023", "name": "Sania Bhatra", "guide": "gopal-hansdah"},
       {"roll": "PHYS25-025", "name": "Akankshya Bhatta", "guide": "alok-ranjan-sahoo"},
-      {"roll": "PHYS25-026", "name": "Jyotirmayee Muduli", "guide": "bikash-chandra-swain"}
+      {"roll": "PHYS25-026", "name": "Jyotirmayee Muduli", "guide": "bikash-chandra-swain", "title": "Fluorescence Correlation Spectroscopy: From Diffusion to Biomolecular Interactions"}
     ]
   }
 ];
@@ -170,7 +170,16 @@ window.PROJECTS = [
 //   {"title": "B.Sc. Internship", "batch": "B.Sc. 2023 batch", "students": [
 //     {"roll": "BS(P)23-001", "name": "Student Name", "guide": "preeti-das", "title": "Topic of the internship"}
 //   ]}
-window.INTERNSHIPS = [];
+window.INTERNSHIPS = [
+  {
+    "title": "B.Sc. Internship",
+    "batch": "UG 1st Year",
+    "students": [
+      {"roll": "", "name": "Shraddha", "guide": "bikash-chandra-swain", "title": "Biophysical Characterization of Proteins"},
+      {"roll": "", "name": "Pritiparnna", "guide": "bikash-chandra-swain", "title": "Biophysical Characterization of Nucleic Acids"}
+    ]
+  }
+];
 
 // UNDERGRADUATE GUIDANCE - shown on a faculty member's Details page under "Undergraduate Guidance": B.Sc. students doing an internship,
 //   preparing a seminar, or a mini project under that person. One line per student; the section is hidden for a person who has none.
@@ -201,7 +210,7 @@ window.SEMINAR_FORM = "https://docs.google.com/forms/d/1781gSBEr_DGqn0pGsjHB4YU9
 
 // SITE UPDATE STAMP - shown in small text at the bottom of every page, so you can see which version of this file is live.
 // Change it whenever you update data.js (any text is fine).
-window.SITE_UPDATED = "17 Dec 2026 · v33";
+window.SITE_UPDATED = "19 Dec 2026 · v35";
 
 // VISITOR COUNTER - free, privacy-friendly counter from goatcounter.com (no cookies).
 // 1) Sign up at goatcounter.com and choose a site code (e.g. "physics-vdu").

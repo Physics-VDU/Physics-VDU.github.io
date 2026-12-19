@@ -239,6 +239,12 @@
           '<h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px;">' + esc(e.title) + '</h2>' +
           (e.talk || e.speaker ? '<p style="font-size:17px;margin:0 0 4px;"><strong>' + esc(e.talk || '') + '</strong>' + (e.speaker ? ' &mdash; ' + esc(e.speaker) : '') + '</p>' : '') +
           (e.affiliation ? '<p style="color:#5b6472;font-size:15px;margin:0 0 4px;">' + esc(e.affiliation) + '</p>' : '') +
+          (e.speakers && e.speakers.length ? '<div style="margin:12px 0 14px;"><div style="font-weight:700;font-size:15px;margin-bottom:6px;">Speakers' + (e.speakersNote ? ' <span style="font-weight:500;color:#5b6472;font-size:14px;">(' + esc(e.speakersNote.replace(/\.$/, '')) + ')</span>' : '') + '</div>' +
+            '<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;font-size:15px;min-width:520px;background:#fffdf6;"><thead><tr>' +
+            ['Speaker', 'Class', 'Roll no.', 'Topic'].map(function (h) { return '<th style="text-align:left;padding:7px 24px 7px 10px;border-bottom:2px solid #b8862e;font-size:14px;color:#5b6472;">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+            e.speakers.map(function (k) {
+              return '<tr style="border-bottom:1px solid #eadfc2;"><td style="padding:8px 24px 8px 10px;"><strong>' + esc(k.name) + '</strong></td><td style="padding:8px 24px 8px 10px;white-space:nowrap;">' + esc(k.level) + '</td><td style="padding:8px 28px 8px 10px;color:#5b6472;white-space:nowrap;">' + esc(k.roll) + '</td><td style="padding:8px 10px;">' + esc(k.topic) + '</td></tr>';
+            }).join('') + '</tbody></table></div></div>' : '') +
           '<p style="color:#1c2430;font-weight:600;font-size:16px;margin:0 0 ' + (e.image ? '18' : '0') + 'px;">' + esc([e.when, e.venue].filter(Boolean).join(' \u00b7 ')) + '</p>' +
           (e.image ? '<a href="' + esc(e.image) + '" target="_blank" rel="noopener" style="display:block;max-width:900px;border:1px solid #ddd6c4;background:#fbf9f3;"><img src="' + esc(e.image) + '" alt="' + esc(e.alt || e.title) + '" style="display:block;width:100%;height:auto;"></a>' +
             '<p style="color:#5f6877;font-size:14px;margin:6px 0 0;">Tap the flyer to see it full size.</p>' : '') +
