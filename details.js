@@ -59,13 +59,15 @@
         '<div style="padding:4px 16px 14px;">' + (u.live ? u.html : '<p style="color:#5f6877;margin:8px 0 0;">' + NOTES_LABEL + ' will be added soon.</p>') + '</div></details>';
     }).join('');
   }
-  /* student groups guided by this person: M.Sc. project students (PROJECTS) and B.Sc. internship students (INTERNSHIPS), both in data.js */
+  /* Project Students: one section with two expandable parts - M.Sc. project students (PROJECTS) and B.Sc. internship students (INTERNSHIPS), both in data.js */
   var TH = 'text-align:left;padding:6px 10px 6px 0;border-bottom:2px solid #1c2430;font-size:14px;color:#5b6472;';
   function studentGroups(list, titleHead) {
-    return (list || []).map(function (g) {
+    var count = 0;
+    var html = (list || []).map(function (g) {
       var st = (g.students || []).filter(function (s) { return s.guide === id; });
       if (!st.length) return '';
-      return '<p style="margin:0 0 10px;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
+      count += st.length;
+      return '<p style="margin:10px 0;color:#5b6472;font-size:14.5px;">' + esc(g.title) + (g.batch ? ' \u00b7 ' + esc(g.batch) : '') + ' \u2014 ' + st.length + (st.length === 1 ? ' student' : ' students') + '</p>' +
         '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
         '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">' + titleHead + '</th></tr></thead><tbody>' +
         st.map(function (s) {
@@ -73,17 +75,23 @@
             '<td style="padding:8px 0;">' + (s.title ? esc(s.title) : '<span style="color:#5f6877;">To be announced</span>') + '</td></tr>';
         }).join('') + '</tbody></table>';
     }).join('');
+    return { html: html, count: count };
   }
-  var projHtml = studentGroups(window.PROJECTS, 'Project title');
-  var internHtml = studentGroups(window.INTERNSHIPS, 'Internship title');
-  if (projHtml) secs.mscProjects = projHtml;
-  var isHss = ((FD.ORDER && FD.ORDER.hss) || []).indexOf(id) >= 0;   /* school teachers guide no B.Sc. interns */
-  if (!internHtml && !isSupport && !isHss) {   /* faculty always get the section, so the space is ready; support staff do not */
-    internHtml = '<table style="border-collapse:collapse;width:100%;font-size:15px;min-width:460px;"><thead><tr>' +
-      '<th style="' + TH + '">Student</th><th style="' + TH + '">Roll no.</th><th style="' + TH + '">Internship title</th></tr></thead><tbody>' +
-      '<tr><td colspan="3" style="padding:12px 0;color:#5f6877;">No B.Sc. internship students assigned yet.</td></tr></tbody></table>';
+  var stuSubs = [
+    { key: 'proj-msc', label: 'M.Sc. Project Students', empty: 'No M.Sc. project students assigned yet.', g: studentGroups(window.PROJECTS, 'Project title') },
+    { key: 'proj-bsc', label: 'B.Sc. Internship Students', empty: 'No B.Sc. internship students assigned yet.', g: studentGroups(window.INTERNSHIPS, 'Internship title') }
+  ];
+  var isHss = ((FD.ORDER && FD.ORDER.hss) || []).indexOf(id) >= 0;   /* school teachers guide no project students */
+  if ((!isSupport && !isHss) || stuSubs[0].g.count || stuSubs[1].g.count) secs.students = '__STUDENTS__';   /* faculty always get the section, so the space is ready */
+  function studentsHtml() {
+    return stuSubs.map(function (u) {
+      var on = (u.key in subOpen) ? subOpen[u.key] : u.g.count > 0;
+      return '<details data-sub="' + u.key + '"' + (on ? ' open' : '') + ' style="border:1px solid #ddd6c4;background:#fbf9f3;margin-bottom:10px;">' +
+        '<summary style="cursor:pointer;padding:12px 16px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16.5px;color:#1c2430;">' + esc(u.label) +
+        ' <span style="font-family:\'Source Sans 3\',sans-serif;font-weight:600;font-size:14px;color:#5b6472;">(' + u.g.count + ')</span></summary>' +
+        '<div style="padding:4px 16px 14px;">' + (u.g.count ? u.g.html : '<p style="color:#5f6877;margin:8px 0 0;">' + u.empty + '</p>') + '</div></details>';
+    }).join('');
   }
-  if (internHtml) secs.bscInternships = internHtml;
   /* Undergraduate guidance (UG_GUIDANCE in data.js): internships, seminar preparation, mini projects guided by this person; hidden when there are none */
   var ugRows = (window.UG_GUIDANCE || []).filter(function (r) { return r.guide === id; });
   if (ugRows.length) {
@@ -99,8 +107,7 @@
   var ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
   var ri = -1; ORDER.forEach(function (s, i) { if (s[0] === 'research') ri = i; });
   ORDER.splice(ri + 1, 0, ['ugGuidance', 'Undergraduate Guidance']);
-  ORDER.splice(ri + 1, 0, ['mscProjects', 'Master\u2019s Project Students']);
-  ORDER.splice(ri + 2, 0, ['bscInternships', 'B.Sc. Internship Students']);   /* right after the M.Sc. project students */   /* right after Area of Research, like a research group */
+  ORDER.splice(ri + 1, 0, ['students', 'Project Students']);   /* right after Area of Research, like a research group */
   ti = -1; ORDER.forEach(function (s, i) { if (s[0] === 'teaching') ti = i; });
   ORDER.splice(ti < 0 ? ORDER.length : ti + 1, 0, ['materials', NOTES_LABEL]);
   if (location.hash === '#materials') open.materials = true;
@@ -110,7 +117,7 @@
       return '<div style="border-bottom:1px solid #ddd6c4;">' +
         '<button data-k="' + k + '" aria-expanded="' + on + '" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:16px 4px;display:flex;justify-content:space-between;align-items:center;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;color:#1c2430;">' +
         '<span>' + esc(s[1]) + '</span><span style="color:#8a6016;font-size:14px;transform:rotate(' + (on ? 180 : 0) + 'deg);transition:transform .2s ease;">\u25bc</span></button>' +
-        '<div class="acc-body" style="max-height:' + (on ? '9000px' : '0') + ';padding:0 4px;font-size:15px;"><div style="padding-bottom:18px;">' + (k === 'materials' ? materialsHtml() : secs[k]) + '</div></div></div>';
+        '<div class="acc-body" style="max-height:' + (on ? '9000px' : '0') + ';padding:0 4px;font-size:15px;"><div style="padding-bottom:18px;">' + (k === 'materials' ? materialsHtml() : k === 'students' ? studentsHtml() : secs[k]) + '</div></div></div>';
     }).join('');
   }
   var box = document.getElementById('person');
